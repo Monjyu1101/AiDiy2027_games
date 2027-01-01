@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.vrm binary
+*.vrma binary
+
+# 配布元のアイコンと付属文書は元のバイト列を維持する。
+/icons/* -text

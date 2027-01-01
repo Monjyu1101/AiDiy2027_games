@@ -1,0 +1,53 @@
+{
+  "name": "pinballer",
+  "productName": "ピンボーラー",
+  "version": "1.0.0",
+  "description": "ピンボーラー ── 銀球の目で駆ける3Dピンボール",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "game": {
+    "appId": "jp.windward.pinballer",
+    "diagnostics": [
+      "lab.js",
+      "audio.js",
+      "systems.cjs",
+      "verify.cjs",
+      "bench.cjs",
+      "live.cjs",
+      "compare.cjs",
+      "sound.cjs",
+      "sizes.cjs"
+    ],
+    "verifyArgs": [
+      "--systems",
+      "--quick"
+    ]
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "python _start.py",
+    "demo": "electron . --demo",
+    "test": "node --test --test-isolation=none test/*.test.js",
+    "verify": "electron . --verify",
+    "sound": "electron . --verify --sound",
+    "check": "npm test && node tools/sim/clearance.mjs && electron . --verify --systems",
+    "storage": "electron . --verify --write-probe && electron . --verify --read-probe",
+    "cues": "node tools/sim/cues.mjs",
+    "eyes": "node tools/sim/eyes.mjs",
+    "icon": "node tools/assets/icon.mjs",
+    "foley": "node tools/assets/foley.mjs",
+    "music": "node tools/assets/music.mjs",
+    "build": "node tools/package.mjs",
+    "release": "node tools/package.mjs --zip",
+    "sizes": "electron . --verify --sizes",
+    "bench": "electron . --bench",
+    "live": "electron . --bench --live",
+    "preview": "electron . --verify --film",
+    "simulate": "node tools/sim/play.mjs"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "three": "0.185.1"
+  }
+}

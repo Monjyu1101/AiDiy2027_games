@@ -1,2 +1,13 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# テキストと直接起動用 JavaScript の改行を、OS によらず一致させる。
+* text=auto eol=lf
+
+# ゲーム素材とスクリーンショット
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.wav binary
+*.ogg binary
+*.bin binary
+*.vrm binary
+*.vrma binary

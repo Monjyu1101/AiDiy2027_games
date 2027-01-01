@@ -1,0 +1,25 @@
+.race-door{background:linear-gradient(165deg,#6b5ca9,#8f508e);color:#fff5c1;gap:7rem;padding:6rem 14rem;font-size:14rem;line-height:1.2;border:1.6rem solid #ffebad;border-radius:24rem;box-shadow:0 2rem #5d3767}
+.race-door .ic{width:22rem;height:22rem}
+.race-door small{font-variant-numeric:tabular-nums}
+.letter .race-door{margin:18rem auto 0}
+.letter .race-door+.pair{margin-top:12rem}
+.modal.challenge{padding:43rem 30rem 23rem;width:713rem}
+.challenge .lead{font-size:18.7rem;letter-spacing:.036em;color:#8e4362}
+.lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:12rem;width:100%;margin:14rem 0 16rem}
+.duel{display:flex;position:relative;height:110rem;align-items:center;justify-content:center;flex-direction:column;border-radius:17rem;overflow:hidden;border:2rem solid #ffeac8;box-shadow:0 2rem 0 #ab7286}
+.duel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duel>div{display:flex;align-items:center;justify-content:center;gap:4rem;z-index:1;background:#493068e3;padding:6rem 10rem;border-radius:18rem;color:white;font-size:14rem}
+.duel .ic{width:24rem;height:24rem}
+.duel small{position:absolute;bottom:0;padding:4rem 7rem;min-width:78rem;color:#73477d;background:#fff6e7;font-size:12rem;border-radius:12rem 12rem 0 0;font-variant-numeric:tabular-nums}
+.duel.active{box-shadow:0 0 0 3rem #faa942,0 4rem 0 2rem #bd7682}
+.duel.passed small{background:#29656a;color:#fff4b3}
+.rules{background:#ffece0;padding:12rem 24rem;border-radius:19rem;width:100%}
+.rules p{font-size:13.8rem;line-height:1.63}
+.rules p+p{margin-top:6rem}
+.reward{display:flex;align-items:center;justify-content:center;gap:7rem;font-size:14rem;margin-top:11rem;color:#7f4465}
+.reward .ic{width:26rem;height:26rem}
+.totals{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:0 0 9rem;border-radius:21rem;overflow:hidden;background:#fae7e2}
+.totals>div{display:flex;align-items:center;justify-content:center;gap:6rem;flex-direction:column;padding:14rem 6rem;font-weight:900;font-size:21rem;color:#473861;font-variant-numeric:tabular-nums}
+.totals>div:last-child{background:#6d4c91;color:#ffedb1}
+.totals small{font-size:12.6rem}
+.challenge .twinkles{opacity:.48}

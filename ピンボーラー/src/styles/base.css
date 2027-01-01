@@ -1,0 +1,55 @@
+* { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #030619; color: #f7faff;
+  font-family: "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+#world, #hud, #screen, #boot, #touch { inset: 0; position: absolute; width: 100%; height: 100%; }
+canvas, #touch, #notice { pointer-events: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+#boot {
+  --em: min(1vh, 1.12vw);
+  display: grid; place-content: center; justify-items: center; text-align: center;
+  isolation: isolate; font-size: var(--em);
+  background: radial-gradient(ellipse at 50% 41%, #123673b5, #02031add 63%, #020619),
+    url('../../assets/images/space.png') center / cover;
+}
+#boot::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(160deg,#46baff12 0 .13em,transparent .13em 2.5em);
+  mask-image: radial-gradient(ellipse closest-side at center,transparent 45%,#000);
+}
+#seal { position: relative; width: 29em; aspect-ratio: 1; }
+#seal::before, #seal::after {
+  position: absolute; content: ''; inset: 1.3em; border-radius: 50%;
+  background: repeating-conic-gradient(#63efff 0deg 9deg, transparent 9deg 12deg);
+  mask-image: radial-gradient(closest-side,#0000 92%,#000 93% 99%,#0000);
+  animation: orbit 18s linear infinite;
+}
+#seal::after {
+  inset: 0; background: repeating-conic-gradient(#ffcb40 0deg 39deg,transparent 39deg 60deg);
+  mask-image: radial-gradient(closest-side,#0000 97%,#000 98% 99%,#0000);
+  animation-direction: reverse; animation-duration: 7s;
+}
+#seal img { position: absolute; width: 138%; left: -19%; top: 6%; z-index: 1; }
+#bootTitle {
+  width: min(78vw,70em); margin: -2em 0 4.2em; transform: rotate(-4deg);
+  filter: drop-shadow(0 .6em .3em #000926) drop-shadow(0 0 2em #2478ff70);
+}
+#boot strong { font: italic 950 5em/1.3 var(--jp); }
+#loading-meters { width: 42em; display: flex; justify-content: space-between; }
+#loading-meters b { font: italic 900 2.33em/1.5 var(--display); letter-spacing: .16em; color: var(--frost); }
+#loading-meters b:last-child { color: var(--gold); }
+#boot progress {
+  appearance: none; width: 42em; height: .86em; margin-top: .55em;
+  transform: skewX(-17deg);
+  mask-image: repeating-linear-gradient(90deg,#000 0 1.49em,#0000 1.49em 1.69em);
+  font-size: 1em;
+}
+#boot progress::-webkit-progress-bar { background: #1c345a; }
+#boot progress::-webkit-progress-value { background: linear-gradient(90deg,#1a85ff,#62ecff 69%,#fff58e); }
+#loading { white-space: pre-wrap; font-weight: 700; font-size: 2em; margin-top: 1.2em; color: #c3defe; max-width: 92vw; }
+@keyframes orbit { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #seal::before, #seal::after { animation: none; } }
+#notice { position: fixed; bottom: 6vh; left: 50%; transform: translateX(-50%); }

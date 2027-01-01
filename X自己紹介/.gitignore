@@ -1,0 +1,13 @@
+# 紹介ページで使うのは VRM_AiDiy.vrm のみ。
+/vrm/VRM_female.vrm
+/vrm/VRM_male.vrm
+
+# 制作時の設定と出力
+/_config/
+/AiDiy紹介avatar/images/
+/AiDiy紹介hermes/images/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*

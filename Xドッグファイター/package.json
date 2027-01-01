@@ -1,0 +1,13 @@
+{
+  "name": "x-dogfighter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/offline.cjs",
+    "test": "node --test tools/*.test.mjs",
+    "check": "node tools/offline.cjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

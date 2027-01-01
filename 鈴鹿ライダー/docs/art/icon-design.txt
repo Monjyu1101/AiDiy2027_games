@@ -1,0 +1,22 @@
+鈴鹿ライダー　Windows 用アプリアイコン
+
+■ 図案
+
+白いヘルメットと前輪を対角に置き、ライムグリーンのカウルと赤い太陽でコーナリングを表現しています。
+原画には画像生成ツール image_gen を使用しました。紺色の角丸の台紙に載せて書き出すため、
+台紙の内側の色はデスクトップの壁紙に影響されません。
+
+■ 原画と書き出し
+
+1. 原画を docs/art/icon.png に保存します。
+2. 鈴鹿ライダーのフォルダーで npm.cmd run icon を実行します。
+3. assets/icons/icon.ico（16〜256ピクセル、10サイズ）と assets/icons/icon.png（256ピクセル）を確認します。
+
+■ 原画の生成に使った指定
+
+Use case: logo-brand
+Asset type: one finished square Windows desktop game icon for an original Japanese motorcycle circuit racing game.
+Create a memorable, ultra-bold sports pictogram. Close front three-quarter view of a single fully suited motorcycle racer hanging off an unbranded modern racing superbike, both leaned dramatically into a tight corner. Strong diagonal with the large rounded front tyre in the lower left and a distinctive white full-face racing helmet in the upper right. A single glossy deep navy visor. Acid-lime yellow-green front fairing and shoulder flashes, thick midnight outlines and a few crisp white cutaway highlights. A flat, bold vermilion sunrise disc behind the helmet and two simple tapered speed stripes trailing to the left. Keep the silhouettes legible when reduced to a 32 pixel taskbar icon. Make negative spaces deliberate and broad.
+Style: Japanese motorsport graphic design, precisely inked, flat color vector-like shapes, confident and iconic. Limited palette of midnight ink navy #09182b, bright acid lime #c4fa39, paper white, and vermilion red. Strong contrast and a feeling of speed. Minimal surface detail.
+Framing: one cohesive almost full-bleed midnight navy rounded square tile with smooth corners, centered on a square transparent canvas. Outside its rounded corners is genuinely transparent. No border or extra padding. Helmet and front wheel fully visible. Large subject fills the tile.
+No text, no letters, no digits, no real trademarks, no additional badges, no lettering, no hardware frame, no caption, no UI mockup, no ground shadow, no landscape or crowd, no fine hatch marks, no photographic details.

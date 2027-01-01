@@ -1,0 +1,52 @@
+{
+  "name": "under-fantasy",
+  "productName": "アンダーファンタジー",
+  "version": "1.0.0",
+  "description": "アンダーファンタジー　星灯りをめぐる洞窟の冒険",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "game": {
+    "appId": "jp.windward.underfantasy",
+    "diagnostics": [
+      "lab.js",
+      "verify.cjs",
+      "bench.cjs",
+      "sizes.cjs",
+      "sound.cjs",
+      "systems.cjs",
+      "tour.cjs",
+      "pilot.js"
+    ],
+    "verifyArgs": [
+      "--systems",
+      "--quick"
+    ]
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "python _start.py",
+    "demo": "electron . --demo",
+    "test": "node --test --test-isolation=none test/*.test.js",
+    "verify": "electron . --verify",
+    "check": "npm test && electron . --verify --systems",
+    "simulate": "node tools/sim/play.mjs",
+    "tour": "electron . --verify --tour",
+    "guide": "node tools/assets/guide.mjs",
+    "guide-test": "node tools/assets/guide.mjs --check && electron tools/check/guide.cjs",
+    "storage": "electron . --verify --write-probe && electron . --verify --read-probe",
+    "sound": "electron . --verify --sound",
+    "sizes": "electron . --verify --sizes",
+    "bench": "electron . --bench",
+    "preview": "electron . --verify --film",
+    "icon": "node tools/assets/icon.mjs",
+    "music": "node tools/assets/music.mjs",
+    "foley": "node tools/assets/foley.mjs",
+    "build": "node tools/package.mjs",
+    "release": "node tools/package.mjs --zip"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "three": "0.185.1"
+  }
+}

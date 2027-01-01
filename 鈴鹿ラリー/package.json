@@ -1,0 +1,32 @@
+{
+  "name": "suzuka-rally",
+  "productName": "鈴鹿ラリー",
+  "version": "1.0.0",
+  "description": "Astra 63 forest rally in Suzuka, Japan",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "game": {
+    "appId": "jp.suzukarally.gravel",
+    "diagnostics": [],
+    "verifyArgs": []
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "python _start.py",
+    "demo": "electron . --demo",
+    "test": "node --test --test-isolation=none test/*.test.js",
+    "verify": "electron . --verify",
+    "check": "npm test && electron . --verify",
+    "icon": "node tools/assets/icon.mjs",
+    "build": "node tools/package.mjs",
+    "release": "node tools/package.mjs --zip",
+    "roadtest": "electron tools/check/roadtest.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "pngjs": "7.0.0",
+    "resedit": "2.0.3",
+    "three": "0.185.1"
+  }
+}

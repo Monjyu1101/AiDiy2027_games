@@ -1,0 +1,32 @@
+{
+  "name": "suzuka-rider",
+  "productName": "鈴鹿ライダー",
+  "version": "1.1.0",
+  "description": "A motorcycle racing game set in Suzuka, Japan",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "game": {
+    "appId": "jp.suzukarider.racing",
+    "diagnostics": [],
+    "verifyArgs": []
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "python _start.py",
+    "demo": "electron . --demo",
+    "test": "node --test --test-isolation=none test/*.test.js",
+    "verify": "electron . --verify",
+    "check": "npm test && electron . --verify",
+    "icon": "node tools/assets/icon.mjs",
+    "build": "node tools/package.mjs",
+    "release": "node tools/package.mjs --zip",
+    "roadtest": "electron tools/check/roadtest.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "pngjs": "7.0.0",
+    "resedit": "2.0.3",
+    "three": "0.185.1"
+  }
+}

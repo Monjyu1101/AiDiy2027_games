@@ -1,0 +1,93 @@
+@import "./frame.css";
+@import "./shop.css";
+@import "./hud.css";
+@import "./photo.css";
+@import "./journal.css";
+@import "./circuit.css";
+
+.slots{display:grid;gap:12rem;width:100%;margin:17rem 0 19rem}
+.bookpage{width:704rem}
+.slot{justify-content:flex-start;gap:14rem;height:82rem;padding:6rem 14rem;text-align:left}
+.slot-label{color:#846290;font-size:11rem;display:grid;text-align:center}
+.slot-label b{font-size:15rem;color:var(--ink)}
+.slot .illustration,.noart{width:84rem;height:57rem;border-radius:10rem}
+.noart{display:grid;place-items:center;color:#a497bf;background:#e9e5f5;font-size:18rem}
+.slot-copy{display:grid;gap:4rem}
+.slot-copy b{font-size:16rem}
+.slot-copy small{font-size:12rem;font-weight:590}
+.book-count{display:flex;gap:4rem;justify-content:center;align-items:center;font-size:14rem;white-space:nowrap}
+.slot .book-count{margin-left:auto}
+.slot>.ic{font-size:12rem}
+.choose{width:699rem}
+.choose .preface{font-size:15rem;margin:12rem 0 18rem;line-height:1.85}
+.modes{display:flex;width:100%;gap:14rem;margin:3rem 0 22rem}
+.mode-card{flex:1 1 0;gap:8rem;flex-direction:column;padding:17rem 13rem;color:#644685;min-height:203rem}
+.mode-card>.ic{font-size:35rem;filter:drop-shadow(0 3rem 0 #9c618524)}
+.mode-card b{font-size:18rem}
+.mode-card p{text-align:left;font-size:13rem;line-height:1.58}
+.mode-card span{font-size:14rem;margin-top:auto}
+.mode-card.focus{transform:translateY(-4rem)}
+.map-page{width:819rem;padding:45rem 28rem 17rem}
+.map-routes{width:100%;display:grid;gap:11rem}
+.map-line{display:grid;grid-template-columns:1.24fr repeat(3,1fr);gap:10rem;height:71rem}
+.region{position:relative;border-radius:14rem;overflow:hidden;border:2rem solid #fff;box-shadow:0 3rem #a395b4}
+.region .illustration{position:absolute;inset:0;width:100%;height:100%}
+.region span{position:absolute;inset:auto 0 0;font-size:14rem;background:linear-gradient(transparent,#332457df);color:white;padding:15rem 4rem 6rem;text-shadow:0 1rem 2rem #36285a}
+.map-node{display:grid;gap:3rem;padding:9rem 8rem;text-align:left;font-size:14rem;font-weight:780;grid-template-columns:1fr}
+.map-node>span{display:flex;gap:4rem;align-items:center;line-height:1.4}
+.map-node small{color:#97708a;font-size:11.7rem}
+.collected .ic{width:20rem;height:20rem}
+.collected em{margin-left:auto;font-size:11.4rem;font-weight:700;color:#8d609f}
+.map-node.here{background:#d8fbec}
+.map-node.locked,.dress.locked{background:#e8e2ec;color:#8a82a1;box-shadow:none}
+.summary{display:flex;align-items:center;gap:25rem;margin-top:19rem}
+.summary p,.dress-page p{font-size:13rem}
+.wardrobe{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:14rem;margin:19rem auto}
+.dress{padding:10rem 7rem;flex-direction:column;font-size:15.8rem;gap:6rem;height:134rem}
+.dress small{color:#965b84;font-size:13rem}
+.swatch{width:65rem;height:58rem;position:relative;border-radius:48% 52% 42% 45%;background:linear-gradient(147deg,#fff7,transparent 45%,#43176363),var(--hood);border:1.5rem solid #55497a;box-shadow:inset 0 -5rem 6rem #3f4c9644}
+.swatch b{position:absolute;background:#33294f;inset:23% 10% 12%;border-radius:50%;border:2rem solid #efb44c}
+.swatch b:before,.swatch b:after{content:"";position:absolute;width:13%;height:44%;border-radius:50%;top:27%;background:#fffcb3}
+.swatch b:before{left:24%}.swatch b:after{right:24%}
+.swatch:after{content:"";position:absolute;bottom:0;left:-2%;width:104%;height:23%;border-radius:50%;background:var(--cloth);border-bottom:2rem solid #994064;transform:rotate(3deg)}
+.settings{width:680rem}
+.prefs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:11rem 13rem;margin:18rem 0}
+.entry{height:41rem;justify-content:space-between;padding:0 14rem;font-size:14.5rem}
+.entry>span:last-child{display:flex;align-items:center;gap:3rem;color:#884c91;font-size:13.5rem}
+.entry .ic{width:13rem;height:13rem}
+.entry b{min-width:52rem}
+.entry.rekey{justify-content:center}
+.guide{width:739rem;padding:43rem 35rem 18rem}
+.tabs{display:flex;gap:13rem;margin:0 0 16rem}
+.tabs button{min-width:149rem;min-height:36rem;background:#eee6f6;color:#665588;border-radius:25rem}
+#ui .tabs button.current,#ui .tabs button.focus{color:#fff;background:#7761ac}
+.notes{width:100%;min-height:290rem;display:grid;align-content:center;gap:14rem}
+.basics{display:grid;gap:13rem;text-align:left;list-style:none}
+.basics li{display:flex;align-items:center;gap:16rem}
+.basics li>.ic{height:44rem;width:44rem}
+.basics b{font-size:16rem;color:#69437b}
+.basics p{font-size:13.6rem;font-weight:580;line-height:1.58;margin-top:2rem}
+.keylist{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 19rem}
+.keylist>div{height:33rem;padding:3rem 12rem;background:#f3ecf3;border-radius:9rem;display:flex;align-items:center;justify-content:space-between;font-size:13.4rem}
+.notes>p{font-size:13rem;line-height:1.83}
+.results-page{width:649rem}
+.results-page .arrival{display:flex;align-items:center;justify-content:center;gap:4rem;margin:6rem auto 0;padding:4rem 15rem;background:#fce9d0;border-radius:22rem;font-size:13rem;color:#764363}
+.arrival>.ic{height:24rem;width:24rem}
+.award{position:relative;margin:8rem 0;width:100%;display:flex;align-items:center;flex-direction:column}
+.award>b{font-size:16rem;letter-spacing:.14em}
+.award>span{margin-top:7rem;display:flex;align-items:center;justify-content:center;gap:13rem;color:#94546d;font-size:21rem}
+.award .ic{width:63rem;height:63rem;filter:drop-shadow(0 3rem 1rem #d9638360)}
+.award .ic:nth-child(2){width:76rem;height:76rem}
+.after{white-space:pre-line;line-height:1.69;margin-top:6rem;font-size:15rem!important}
+.results{display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin:15rem auto 2rem;background:#f8e8e9;border-radius:19rem;padding:14rem 0}
+.results>div{display:grid;gap:5rem}
+.results>div+div{border-left:1rem solid #dbc1d1}
+.results small{font-size:13rem;color:#8b5c84}
+.results strong{font-size:18rem;letter-spacing:.01em}
+.results strong small{margin-left:5rem}
+.letter{position:absolute;top:50%;translate:0 -50%;right:48rem;width:370rem;background:linear-gradient(#fffeeff2,#fff4dfe8);box-shadow:inset 0 0 0 2rem #eab381,0 0 0 3rem #da8a64,0 7rem 26rem #74214a52;border:5rem solid #fffae3;border-radius:32rem;text-align:center;padding:27rem 20rem;font-size:16rem}
+.letter>span{font-size:38rem}
+.letter h1{font-family:"Noto Serif JP",serif;font-size:29rem;color:#ac5c68;margin:6rem auto 11rem}
+.letter p{line-height:1.88;margin-bottom:12rem}
+.letter .book-count{margin-top:16rem}
+.letter .pair button{min-width:0!important;font-size:15rem!important;padding:6rem 19rem!important}

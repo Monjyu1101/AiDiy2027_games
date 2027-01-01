@@ -1,0 +1,16 @@
+#lens{position:absolute;inset:0;color:white;cursor:grab}
+#lens:active{cursor:grabbing}
+.lens-head,.lens-bar{position:absolute;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:9rem;white-space:nowrap;font-size:15rem;font-weight:800}
+.lens-head{top:18rem;background:#423361e8;border:1.5rem solid #ffecb7;padding:7rem 17rem;border-radius:30rem;pointer-events:none}
+.lens-head .ic{color:#ffca71}
+.lens-head span{font-size:12.6rem;font-weight:680;color:#f7eefe}
+.lens-bar{bottom:16rem;gap:8rem}
+.lens-bar button{border:2rem solid #fffae4;border-radius:32rem;font-size:14rem;height:43rem;background:#4b386bdd;box-shadow:0 3rem 0 #6c519773;min-width:41rem;padding:5rem 13rem;color:white}
+.lens-bar .lens-arrow{width:40rem;height:40rem;padding:0;font-size:19rem}
+.lens-bar small{font-size:11rem;border-radius:4rem;background:#ffffff25;padding:2rem 5rem}
+.lens-bar .shutter{background:linear-gradient(#fff3a9,#ffc04c);border-color:#fffeed;color:#5a3553;padding:8rem 17rem;font-size:17rem;height:51rem}
+.shutter small{background:#6139562e}
+.lens-bar button:hover{filter:brightness(1.15);transform:translateY(-3rem)}
+#lens.plain>*{display:none}
+#lens.plain{cursor:none}
+#lens:not([hidden])~#toast{bottom:17%}

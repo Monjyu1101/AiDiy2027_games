@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ink" x2=".85" y2="1">
+      <stop stop-color="#05102d"/><stop offset=".36" stop-color="#062684"/>
+      <stop offset=".7" stop-color="#07091d"/><stop offset="1" stop-color="#30154a"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".35" y2="1">
+      <stop stop-color="#a7fffd"/><stop offset=".4" stop-color="#0091fc"/>
+      <stop offset=".7" stop-color="#181773"/><stop offset="1" stop-color="#fe7729"/>
+    </linearGradient>
+    <linearGradient id="fire" x2=".8" y2=".1">
+      <stop stop-color="#ed2b09"/><stop offset=".42" stop-color="#ff7900"/>
+      <stop offset=".72" stop-color="#ffed39"/><stop offset="1" stop-color="#ff8d08"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1=".05" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".13" stop-color="#4363aa"/>
+      <stop offset=".26" stop-color="#8dc3ff"/><stop offset=".47" stop-color="#fff"/>
+      <stop offset=".5" stop-color="#0e2d68"/><stop offset=".61" stop-color="#02041d"/>
+      <stop offset=".79" stop-color="#677eaf"/><stop offset=".91" stop-color="#ecf6ff"/>
+      <stop offset="1" stop-color="#ff9b25"/>
+    </linearGradient>
+    <clipPath id="ball"><circle cx="155" cy="103" r="74"/></clipPath>
+    <clipPath id="badge"><rect x="5" y="5" width="246" height="246" rx="53"/></clipPath>
+  </defs>
+  <g clip-path="url(#badge)">
+    <rect x="3" y="3" width="250" height="250" fill="url(#ink)"/>
+    
+    <path fill="url(#fire)" d="M-5 244L54 157L14 173Q45 147 83 85L53 95Q85 27 138 19A90 90 0 1 1 201 183L124 221L140 199L3 259Z"/>
+    <path fill="#fff78b" d="M15 230L111 115L72 137L120 66L206 156L84 207L101 181Z"/>
+    <circle cx="155" cy="103" r="79" fill="url(#chrome)" stroke="#fff" stroke-width="6"/>
+    <g clip-path="url(#ball)">
+      <path fill="#061942" d="M72 89Q148 152 208 71L256 13V110Q152 167 72 120Z"/>
+      <path fill="#1ba7fa" d="M65 76Q150 145 222 48Q161 162 65 100Z"/>
+      <path fill="#fff" d="M78 57Q129 109 210 18Q152 28 132 23Z"/>
+      
+    </g>
+    <path fill="#fff" d="M193 1L199 48L235 43L200 57L211 92L191 62L149 74L184 53L178 25L190 45Z"/>
+    <rect x="6" y="6" width="244" height="244" rx="52" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  </g>
+</svg>

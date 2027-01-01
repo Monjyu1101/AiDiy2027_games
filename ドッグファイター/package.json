@@ -1,0 +1,44 @@
+{
+  "name": "dogfighter",
+  "productName": "ドッグファイター",
+  "version": "1.1.0",
+  "description": "ドッグファイター — 群島を舞台にしたオフライン3D空中戦",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "game": {
+    "appId": "jp.windward.dogfighter",
+    "diagnostics": [
+      "lab.js",
+      "verify.cjs",
+      "systems.cjs",
+      "sizes.cjs",
+      "bench.cjs",
+      "sound.cjs",
+      "audio.js",
+      "combat.js"
+    ],
+    "verifyArgs": [
+      "--systems",
+      "--quick"
+    ]
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "python _start.py",
+    "demo": "electron . --demo",
+    "test": "node --test --test-isolation=none test/*.test.js",
+    "verify": "electron . --verify",
+    "sound": "electron . --verify --visible --sound",
+    "check": "npm test && electron . --verify --systems",
+    "icon": "node tools/assets/icon.mjs",
+    "build": "node tools/package.mjs",
+    "release": "node tools/package.mjs --zip",
+    "sizes": "electron . --verify --sizes",
+    "bench": "electron . --bench"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "three": "0.185.1"
+  }
+}

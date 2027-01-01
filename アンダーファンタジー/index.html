@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'">
+<title>アンダーファンタジー</title>
+<link rel="stylesheet" href="./src/styles/base.css">
+<link rel="stylesheet" href="./src/styles/ui.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="world" aria-label="星灯りの洞窟"></canvas>
+<canvas id="effect"></canvas>
+<div id="hud"></div>
+<div id="ui"></div>
+<div id="touch"></div>
+<div id="toast" role="status"></div>
+<div id="boot"><div class="loadbox"><strong>アンダーファンタジー</strong><progress max="1" id="progress"></progress><p id="loading">ランタンに灯りを…</p></div></div>
+</main>
+<script type="module" src="./src/app.js"></script>
+</body></html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+<defs>
+ <clipPath id="tile"><rect x="4" y="4" width="248" height="248" rx="48"/></clipPath>
+ <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#ffd747"/><stop offset=".6" stop-color="#ff9034"/><stop offset="1" stop-color="#f05222"/></linearGradient>
+ <path id="fir" d="M0 -130 -22 -71 -12 -76 -38 -37 -20 -42 -48 -5 48 -5 20 -42 38 -37 12 -76 22 -71Z"/>
+ <g id="rim"><circle r="28" fill="#101822"/><circle r="18" fill="#fff5d9"/><path stroke="#182634" stroke-width="6" d="M0 -14V14 M-14 0H14 M-10 -10L10 10 M10 -10L-10 10"/></g>
+</defs>
+<g clip-path="url(#tile)">
+ <rect width="256" height="256" fill="url(#sky)"/>
+ <circle fill="#fff8db" cx="109" cy="87" r="59"/>
+ <g fill="#22483d"><use href="#fir" transform="translate(16 152)"/><use href="#fir" transform="translate(207 106) scale(.68)"/><use href="#fir" transform="translate(242 135)"/></g>
+ <path fill="#112635" d="M0 186 256 98V256H0Z"/>
+ <path fill="#ffb735" d="m82 176 189-70-46 38 48-8-88 43 76-15-168 66 106-59-82 28z"/>
+ <path fill="#fa7d2e" d="m134 230 133-46-13 21zM8 238l86-31-37 23z"/>
+ <g transform="rotate(12 119 121)" stroke-linejoin="round">
+  <path fill="#1c2332" d="M34 157 214 162 224 90 241 76 239 62 180 63 177 79 202 81 201 96 150 167 25 161 29 180 165 187 201 170 196 153Z" stroke="#071223" stroke-width="6"/>
+  <path fill="#e92931" d="M24 141 41 108 80 93 112 53Q117 46 137 46L177 48 219 96 221 145 201 158 149 173 25 169Z" stroke="#071223" stroke-width="7"/>
+  <path fill="#fff7e2" d="M45 110 84 94 120 51 149 51 127 93 183 92 132 111Z"/>
+  <path fill="#192937" d="M87 93 117 57 156 57 136 94ZM158 94 168 60 199 91Z"/>
+  <path fill="#81cece" d="m98 89 23-28h23l-36 28zM164 88l6-20 10 12z"/>
+  <path fill="#111e2c" d="M24 134 36 116 137 117 136 161 27 161ZM23 171 148 171 143 182 23 179Z"/>
+  <path fill="#fcf4d8" d="M34 120h23l-6 17H28Zm62 0h35l-2 17H91Zm51-17 39-5v41l-37 19z"/>
+  <path fill="#7c8490" d="M56 145h47v5H56z"/>
+  <path fill="#ffde43" d="M38 143h12v8H38zm75 0h12v8h-12z"/>
+  <use href="#rim" transform="translate(145 168) scale(.72 1.12)"/>
+  <use href="#rim" transform="translate(206 144) scale(.63 1)"/>
+  <text x="149" y="132" font-family="Arial" font-size="30" font-style="italic" font-weight="1000" fill="#071223" transform="skewY(-4)">63</text>
+ </g>
+ <g fill="#ffe279"><circle cx="232" cy="186" r="5"/><circle cx="196" cy="219" r="4"/><circle cx="151" cy="230" r="3"/><circle cx="87" cy="204" r="4"/><circle cx="107" cy="224" r="5"/></g>
+</g>
+</svg>

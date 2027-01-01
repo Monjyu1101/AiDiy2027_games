@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024">
+  <title>ドッグファイター</title>
+  <defs>
+    <clipPath id="tile"><rect x="3" y="3" width="250" height="250" rx="54"/></clipPath>
+    <linearGradient id="sky" x1=".19" y1="0" x2=".73" y2=".95">
+      <stop stop-color="#185891"/><stop offset=".5" stop-color="#07335e"/><stop offset="1" stop-color="#021028"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx=".85" cy=".05" r=".79">
+      <stop stop-color="#ffa456"/><stop offset=".49" stop-color="#ff631f"/><stop offset="1" stop-color="#f12f12"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1=".8" x2=".8" y2=".7">
+      <stop stop-color="#08244b"/><stop offset=".31" stop-color="#0e526d"/><stop offset=".36" stop-color="#4edcef"/><stop offset=".68" stop-color="#136695"/><stop offset=".78" stop-color="#072045"/><stop offset="1" stop-color="#02122c"/>
+    </linearGradient>
+    <linearGradient id="metal"><stop offset="0.0%" stop-color="#82b2d1"/><stop offset="20.0%" stop-color="#f3fcff"/><stop offset="40.0%" stop-color="#ffffff"/><stop offset="60.0%" stop-color="#d4effc"/><stop offset="80.0%" stop-color="#9abfdc"/><stop offset="100.0%" stop-color="#c9dfec"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#d5f1ff" stop-opacity=".62"/><stop offset="1" stop-color="#45658d" stop-opacity=".06"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#sky)" d="M0 0H256V256H0Z"/>
+
+    <circle cx="178" cy="79" r="81" fill="url(#sunlight)"/>
+
+    <g transform="translate(128 131) rotate(35)">
+
+      <path fill="#ff671d" d="M-15 63H15L10 190H-10Z"/><path fill="#ffd559" d="M-8 56H8L0 142Z"/>
+      <g transform="translate(3 5)" fill="#020c1e" stroke="#020c1e" stroke-width="5" opacity=".8">
+        <path d="M0 -142Q13 -129 18 -70L30 -29L107 29L109 49L28 29L23 52L49 84L50 96L14 86H0Z"/><path transform="scale(-1 1)" d="M0 -142Q13 -129 18 -70L30 -29L107 29L109 49L28 29L23 52L49 84L50 96L14 86H0Z"/>
+      </g>
+      <g fill="none" stroke="#072044" stroke-width="8" stroke-linejoin="round">
+        <path d="M0 -142Q13 -129 18 -70L30 -29L107 29L109 49L28 29L23 52L49 84L50 96L14 86H0Z"/><path transform="scale(-1 1)" d="M0 -142Q13 -129 18 -70L30 -29L107 29L109 49L28 29L23 52L49 84L50 96L14 86H0Z"/>
+      </g>
+      <g transform="scale(1 1)">
+      <path d="M0 -142Q13 -129 18 -70L30 -29L107 29L109 49L28 29L23 52L49 84L50 96L14 86H0Z" fill="#c2daf1"/>
+      <path d="M28 -19L108 31V43L28 10Z" fill="#e83911"/>
+
+    </g><g transform="scale(-1 1)">
+      <path d="M0 -142Q13 -129 18 -70L30 -29L107 29L109 49L28 29L23 52L49 84L50 96L14 86H0Z" fill="#ffffff"/>
+      <path d="M28 -19L108 31V43L28 10Z" fill="#ff551c"/>
+
+    </g>
+      <path fill="#fff" d="M0 -142L7 -128L7 74L-6 75L-7 -123Z"/>
+      <ellipse cy="-59" rx="10" ry="27" fill="#092848"/>
+    </g>
+    <rect x="4" y="4" width="248" height="248" rx="53" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+  </g>
+</svg>
