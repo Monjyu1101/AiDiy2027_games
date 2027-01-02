@@ -15,10 +15,37 @@ import stat
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
+import _electron
+from _reuse import fingerprint, matches, save
+
 ROOT = Path(__file__).resolve().parent
 MODULES = ROOT / 'node_modules'
 ELECTRON = MODULES / 'electron' / 'dist' / 'electron.exe'
 MIN_NODE = (22, 12, 0)
+
+
+def _write(message, color, stream=None):
+    stream = sys.stdout if stream is None else stream
+    if stream.isatty() and 'NO_COLOR' not in os.environ:
+        message = f'\033[{color}m{message}\033[0m'
+    print(message, file=stream, flush=True)
+
+
+def info(message):
+    _write(f'[INFO] {message}', 92)
+
+
+def ok(message):
+    _write(f'[OK] {message}', 94)
+
+
+def warn(message):
+    _write(f'[WARN] {message}', 93)
+
+
+def error(message):
+    _write(f'[NG] {message}', 91, sys.stderr)
 
 
 def read_json(path):
@@ -94,13 +121,12 @@ def node_runtime():
     version, arch = stamp.split()
     if tuple(map(int, version.split('.'))) < MIN_NODE or arch != 'x64':
         raise RuntimeError(f'Node.js 22.12 以降の x64 版が必要です。現在は {stamp}')
-    print(f'Node.js {stamp}', flush=True)
+    info(f'Node.js: {stamp}')
     return node
 
 
-def ready(package):
+def ready(expected):
     """npm パッケージと、別に展開される Electron 本体の両方を確認する。"""
-    expected = package['devDependencies']
     try:
         for name, version in expected.items():
             if read_json(MODULES / name / 'package.json')['version'] != version:
@@ -120,41 +146,86 @@ def ready(package):
             files.append('pngjs/lib/png.js')
         if 'resedit' in expected:
             files.extend(('resedit/dist/index.js', 'pe-library/dist/index.js'))
-        return all((MODULES / path).is_file() for path in files)
-    except (OSError, ValueError, KeyError):
+        return all((MODULES / path).is_file() and (MODULES / path).stat().st_size for path in files)
+    except (OSError, ValueError, KeyError, TypeError):
         return False
 
 
-def setup(*, force=False, check=False):
+def setup_inputs(version):
+    sources = ('package.json', 'package-lock.json', '_setup.py', '_reuse.py', '_electron.py')
+    inputs = {'sources': fingerprint(ROOT, sources), 'platform': sys.platform, 'electron': version}
+    for command in ('node.exe', 'npm.cmd'):
+        path = shutil.which(command)
+        if path:
+            data = Path(path).stat()
+            inputs[command] = [path, data.st_size, data.st_mtime_ns]
+    return inputs
+
+
+def installed():
+    return fingerprint(MODULES, ('.',), inventory=True)
+
+
+def setup(*, force=False, check=False, version=None):
     package = project()
     local_directory('node_modules')
+    record = local_file(MODULES, '.aidiy-setup.json')
+    if version is None:
+        version = _electron.selected_version(ROOT, online=not check and not ELECTRON.is_file())
+    expected = dict(package['devDependencies'], electron=version)
+    inputs = setup_inputs(version)
+    current = not force and ready(expected) and matches(record, inputs, installed)
+    if current and not check and 'node.exe' in inputs:
+        warn(f'セットアップ済みです。依存関係に変更がないため、セットアップをスキップします（Electron {version}）。')
+        return inputs['node.exe'][0]
     node = node_runtime()
     lock = read_json(ROOT / 'package-lock.json')['packages']
     if lock[''].get('name') != package['name'] or lock[''].get('version') != package['version']:
         raise ValueError('プロジェクト名またはバージョンが package-lock.json と一致しません。')
     if lock[''].get('devDependencies') != package['devDependencies']:
         raise ValueError('開発用パッケージの指定が package-lock.json と一致しません。')
-    for name, version in package['devDependencies'].items():
-        if lock.get('node_modules/' + name, {}).get('version') != version:
+    for name, required in package['devDependencies'].items():
+        locked = lock.get('node_modules/' + name, {}).get('version')
+        if name == 'electron' and isinstance(required, str) and required.startswith('>='):
+            minimum = _electron.version_key(required[2:])
+            actual = _electron.version_key(locked)
+            if minimum and actual and actual >= minimum:
+                continue
+        if locked != required:
             raise ValueError(f'{name} の package.json と package-lock.json が一致しません。')
-    if force or not ready(package):
+    if not current:
         if check:
-            raise RuntimeError('開発環境が未準備です。python _setup.py を実行してください。')
-        npm = shutil.which('npm.cmd')
-        if not npm:
-            raise RuntimeError('npm が見つかりません。Node.js と npm のインストールを確認してください。')
-        print('package-lock.json に従って開発用パッケージを導入します。', flush=True)
-        subprocess.run([npm, 'ci', '--include=dev', '--ignore-scripts', '--prefer-offline',
-                        '--no-fund', '--no-audit'], cwd=ROOT, env=environment(), check=True)
-        # Electron 44 は npm ci だけでは実行ファイルが展開されない。
-        print('Electron 本体を展開します。', flush=True)
-        subprocess.run([node, 'node_modules/electron/install.js'], cwd=ROOT,
-                       env=environment(), check=True)
-        if not ready(package):
-            raise RuntimeError('Electron または開発用パッケージの導入に失敗しました。')
-    deps = ' / '.join(f'{key} {value}' for key, value in package['devDependencies'].items())
-    print(f"{package['productName']} {package['version']}  {deps} 準備完了", flush=True)
+            if record.exists() or not ready(expected):
+                raise RuntimeError('開発環境が未準備か変更されています。python _setup.py を実行してください。')
+        else:
+            install(node, expected, inputs, record, lock['node_modules/electron']['version'])
+    deps = ' / '.join(f'{key} {value}' for key, value in expected.items())
+    info(f'開発用パッケージ: {deps}')
+    ok(f"{package['productName']} {package['version']} の開発環境を確認しました。")
     return node
+
+
+def install(node, expected, inputs, record, baseline):
+    npm = shutil.which('npm.cmd')
+    if not npm:
+        raise RuntimeError('npm が見つかりません。Node.js と npm のインストールを確認してください。')
+    record.unlink(missing_ok=True)
+    info('package-lock.json に従って開発用パッケージを導入します。')
+    subprocess.run([npm, 'ci', '--include=dev', '--ignore-scripts', '--prefer-offline',
+                    '--no-fund', '--no-audit'], cwd=ROOT, env=environment(), check=True)
+    version = expected['electron']
+    if version != baseline:
+        info(f'Electron npm パッケージを {version} に更新します。')
+        subprocess.run([npm, 'install', '--no-save', '--ignore-scripts', '--include=dev',
+                        '--prefer-offline', '--no-fund', '--no-audit', f'electron@{version}'],
+                       cwd=ROOT, env=environment(), check=True)
+    _electron.prepare(ROOT, node, version, environment(), info, warn)
+    if not ready(expected):
+        raise RuntimeError('Electron または開発用パッケージの導入に失敗しました。')
+    if setup_inputs(version) != inputs:
+        raise RuntimeError('セットアップ中に入力が変わりました。再実行してください。')
+    local_directory('node_modules')
+    save(local_file(MODULES, record.name), inputs, installed())
 
 
 def run_cli(action):
@@ -168,10 +239,10 @@ def run_cli(action):
                     stream.reconfigure(encoding='utf-8' if utf8 else stream.encoding, errors='replace')
         return action() or 0
     except KeyboardInterrupt:
-        print('中断しました。', file=sys.stderr)
+        error('中断しました。')
         return 130
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
-        print(f'[{ROOT.name}] {exc}', file=sys.stderr)
+        error(f'{ROOT.name}: {exc}')
         return 1
 
 
@@ -181,8 +252,9 @@ def main():
     group.add_argument('--check', action='store_true', help='環境を確認するだけで変更しない')
     group.add_argument('--force', action='store_true', help='依存パッケージを再導入する')
     options = parser.parse_args()
-    setup(force=options.force, check=options.check)
-    print('デバッグ実行は python _start.py、配布版作成は python _build.py')
+    version = _electron.selected_version(ROOT, online=not options.check, refresh=options.force)
+    setup(force=options.force, check=options.check, version=version)
+    info('デバッグ実行には python _start.py、配布版の作成には python _build.py を使用してください。')
 
 
 if __name__ == '__main__':

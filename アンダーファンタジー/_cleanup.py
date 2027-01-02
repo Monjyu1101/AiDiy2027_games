@@ -10,7 +10,7 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
-from _setup import ROOT, local_directory, local_file, project, run_cli
+from _setup import ROOT, info, local_directory, local_file, ok, project, run_cli
 
 # bin と dist にはユーザーの動画やレポートが入るため、再生成できる名前だけを扱う。
 OUTPUTS = ('.check', 'node_modules', '__pycache__', '.pytest_cache')
@@ -35,10 +35,10 @@ def cleanup(*, dry_run=False):
     # 全項目を先に検査する。1件でも不正なら何も削除しない。
     items = targets()
     if not items:
-        print('削除対象はありません。')
+        info('削除対象はありません。')
         return
     for path in items:
-        print(f'{"削除予定" if dry_run else "削除"}  {path}', flush=True)
+        info(f'{"削除予定" if dry_run else "削除します"}: {path}')
         if dry_run:
             continue
         try:
@@ -53,7 +53,7 @@ def cleanup(*, dry_run=False):
             path = local_directory(folder)
             if path.is_dir() and not any(path.iterdir()):
                 path.rmdir()
-        print('クリーンアップ完了。開発環境は python _setup.py で復元できます。')
+        ok('クリーンアップが完了しました。開発環境は python _setup.py で復元できます。')
 
 
 def main():

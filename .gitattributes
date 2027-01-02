@@ -1,5 +1,6 @@
 # テキストと直接起動用 JavaScript の改行を、OS によらず一致させる。
 * text=auto eol=lf
+*.bat text eol=crlf
 
 # ゲーム素材とスクリーンショット
 *.png binary

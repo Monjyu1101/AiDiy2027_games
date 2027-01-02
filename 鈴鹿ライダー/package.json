@@ -24,7 +24,7 @@
     "roadtest": "electron tools/check/roadtest.cjs"
   },
   "devDependencies": {
-    "electron": "44.9.0",
+    "electron": ">=45.8.3",
     "pngjs": "7.0.0",
     "resedit": "2.0.3",
     "three": "0.185.1"

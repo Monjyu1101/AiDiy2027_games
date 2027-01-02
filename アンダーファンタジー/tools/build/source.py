@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
     '.editorconfig', '.gitattributes', '.gitignore',
-    '_build.py', '_cleanup.py', '_setup.py', '_start.py',
+    '_build.py', '_cleanup.py', '_setup.py', '_start.py', '_reuse.py', '_electron.py',
     'index.html', 'package.json', 'package-lock.json', 'README.md', 'NOTICE.md', 'LICENSE',
 )
 DIRECTORIES = ('assets', 'docs', 'electron', 'src', 'test', 'tools')

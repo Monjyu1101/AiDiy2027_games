@@ -14,7 +14,11 @@ python _setup.py --check
 python _start.py --no-devtools
 ```
 
-初回は npm のキャッシュまたはネット接続が必要です。`_setup.py` は `package-lock.json` に従い、この作品の `node_modules/` に依存パッケージを導入します。`--check` は検査のみ、`--force` は依存パッケージの再導入です。
+初回はキャッシュまたはネット接続が必要です。`_setup.py` はこの作品の `node_modules/` に依存パッケージを導入します。`--check` は検査のみ、`--force` は依存パッケージの再導入です。
+
+セットアップと単体 EXE のビルドでは、[ロックファイル](../package-lock.json) の版を下限に Electron の最新安定版を確認します。メジャー更新も対象です。版情報は5分間、Windows x64 用の ZIP はクリーンアップ後も `%USERPROFILE%\.aidiy\cache\electron` に保存します。接続できないときは導入済みの版かロックファイルの版を使います。
+
+依存関係に変更がなければセットアップを省略します。ソース・素材・同梱文書・Electron の版と作成済みの EXE が前回と一致すれば、再ビルドも省略します。`python _build.py --verify` はその場合も既存の EXE のコピーを検証します。作り直すときは `python _build.py --force` を使います。
 
 ## 起動とテスト
 
@@ -47,7 +51,7 @@ python _start.py --no-devtools
 | `node tools/sim/eyes.mjs 60 144 --nudge --controls` | 台ゆらしを加え、再生バー表示中のカメラと台や他の球との間隔を検査 |
 | `node tools/sim/flight.mjs 60` | ラッシュ中の龍の全頂点と台・レール・通常視点の視線を毎秒60回検査 |
 | `npm.cmd run verify -- --dragon --screens` | 龍の形状と飛行中の画角を複数の位置で撮影 |
-| `python _build.py --verify` | Windows 用の単体 EXE をビルドし、実行検証後に bin へ反映 |
+| `python _build.py --verify` | Windows 用の単体 EXE を検証し、新規作成時は合格後に `bin/` へ配置 |
 | `npm.cmd run release` | dist にフォルダー版、ZIP、SHA-256 照合用ファイルを作成 |
 | `node tools/package.mjs --check-only` | ZIP 内のファイルと展開元を照合 |
 | `python _cleanup.py --dry-run` | ビルド・依存関係・診断結果の削除予定を表示 |

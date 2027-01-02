@@ -1,4 +1,5 @@
 import {join} from 'node:path'
+import {styleText} from 'node:util'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {NtExecutable,NtExecutableResource,Data,Resource} from 'resedit'
 
@@ -45,7 +46,8 @@ export function verifyGameExe(file,iconPath,pkg){
   if(strings.ProductName!==pkg.productName||strings.FileDescription!==pkg.productName||strings.ProductVersion!==pkg.version){
     throw Error('Application identity mismatch')
   }
-  console.log('Windows resources verified:',strings.ProductName,strings.ProductVersion,group.icons.map(i=>i.width||256))
+  const sizes = group.icons.map(i=>i.width||256).join(', ')
+  console.log(styleText('blueBright', `[OK] Windows の製品情報とアイコンを確認しました: ${strings.ProductName} ${strings.ProductVersion}（${sizes} px）`))
 }
 
 export function brand(root, target, pkg, base, source) {

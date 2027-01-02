@@ -69,7 +69,10 @@ public static class GameBranding {
       foreach(int[] target in versions) Write(h,16,target[0],target[1],metadata);
     } catch {EndUpdateResourceW(h,true);throw;}
     if(!EndUpdateResourceW(h,false))throw new Win32Exception();
-    Console.WriteLine("Updated "+count+" icon sizes and file properties");
+    string message = "[OK] Windows の製品情報とアイコン（"+count+" サイズ）を更新しました。";
+    if (!Console.IsOutputRedirected && Environment.GetEnvironmentVariable("NO_COLOR")==null)
+      message = "\u001b[94m"+message+"\u001b[0m";
+    Console.WriteLine(message);
   }
 }
 '@

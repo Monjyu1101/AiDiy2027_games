@@ -6,7 +6,7 @@
 
 この作品は `アンダーファンタジー` フォルダーだけで動作します。以下のコマンドはこのフォルダーで実行してください。
 
-- Windows x64、WebGL 2 対応の描画環境、Python 3、Node.js x64 22.12 以降、npm を使います。Electron と Three.js のバージョンは [ロックファイル](../package-lock.json) に固定しています。初回の取得には、キャッシュがなければネット接続が必要です。
+- Windows x64、WebGL 2 対応の描画環境、Python 3、Node.js x64 22.12 以降、npm を使います。初回の取得には、キャッシュがなければネット接続が必要です。
 - 単体 EXE の作成には .NET Framework 4.8 の C# コンパイラ、音源の再作成と動画の書き出しには libvorbis と libx264 を含む FFmpeg が必要です。配布したゲームの起動に開発ツールは不要です。
 
 ```powershell
@@ -16,7 +16,11 @@ npm.cmd test
 python _start.py --no-devtools
 ```
 
-通常の保存領域で遊ぶには `npm.cmd start`、開発者ツールを開くには `python _start.py`、デモの確認には `python _start.py --demo` を使います。再導入は `python _setup.py --force` です。
+通常の保存領域で遊ぶには `npm.cmd start`、開発者ツールを開くには `python _start.py`、デモの確認には `python _start.py --demo` を使います。再導入は `python _setup.py --force` です。`--check` では最新版の照会やインストールを行いません。
+
+セットアップと単体 EXE のビルドでは、[ロックファイル](../package-lock.json) の版を下限に Electron の最新安定版を確認します。メジャー更新も対象です。版情報は5分間、Windows x64 用の ZIP はクリーンアップ後も `%USERPROFILE%\.aidiy\cache\electron` に保存します。接続できないときは導入済みの版かロックファイルの版を使います。
+
+依存関係に変更がなければセットアップを省略します。ソース・素材・同梱文書・Electron の版と作成済みの EXE が前回と一致すれば、再ビルドも省略します。`python _build.py --verify` はその場合も既存の EXE のコピーを検証します。作り直すときは `python _build.py --force` を使います。
 
 開発時は Ctrl＋Shift＋I で開発者ツール、Ctrl＋R で再読み込み。開発版のデータは `.check/debug-profile`、検査は `.check/profile` です。通常は Electron のユーザーデータ領域に記録します。通常版と開発版は同時に同じ冒険の書を編集しません。
 

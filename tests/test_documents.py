@@ -79,7 +79,7 @@ class 公開文書(unittest.TestCase):
         app_ids = []
         for key, name in 作品名.items():
             with self.subTest(name=name):
-                for file in ("_setup.py", "_start.py", "_build.py", "_cleanup.py", "LICENSE",
+                for file in ("_setup.py", "_start.py", "_build.py", "_cleanup.py", "_reuse.py", "_electron.py", "LICENSE",
                              "docs/manual.txt", "docs/development.md", "docs/screens/preview.png",
                              "test/layout.test.js", "tools/build/portable.cs"):
                     self.ファイル確認(name + "/" + file)

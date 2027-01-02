@@ -42,7 +42,13 @@ npm.cmd start
 
 開発者ツールを使う場合は `python _start.py` で起動できます。単体 EXE を作るには同じフォルダーで `python _build.py --verify` を実行します。
 
-### 5作品をまとめて作る
+### 最新版を取得して EXE を作る
+
+Git と上記の開発環境を用意し、Windows で [`_auto.bat`](./_auto.bat) を起動します。最新版の取得、セットアップ、ビルドを行うか最初に選べます。Enter で進めると5作品が対象です。バッチだけを保存した場合の新規取得先は `%USERPROFILE%\AiDiy2027_games` です。
+
+**最新版の取得を選ぶと、手元の `main` が GitHub の `origin/main` に置き換わります。** 追跡中のファイルの変更や未送信のコミットを残したい場合、または ZIP から展開した場合は、取得の質問で `n` を選んでください。
+
+### 手元の5作品をまとめて作る
 
 リポジトリのルートで実行します。初回は依存パッケージと Electron を取得します。各作品の `bin/<作品名>.exe` は、起動・操作テストに合格すると配置されます。
 
@@ -50,6 +56,8 @@ npm.cmd start
 python _setup.py --auto
 python _build.py --auto --verify
 ```
+
+セットアップ済みの環境と、ソースに変更がない作品の EXE は自動で再利用します。`--verify` は既存の EXE でも起動・操作を検証します。すべての EXE を作り直す場合は `python _build.py --auto --force` を実行します。
 
 `bin/`、`dist/`、`node_modules/`、`.check/` は Git の管理対象外です。片付ける前に `python _cleanup.py --dry-run` で削除先を確認できます。**クリーンアップでは作成した EXE と開発用の記録も削除します。**
 

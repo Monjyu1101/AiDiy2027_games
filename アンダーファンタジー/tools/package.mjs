@@ -5,6 +5,7 @@ import {
 import {basename, dirname, join, relative} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createRequire} from 'node:module'
+import {styleText} from 'node:util'
 import {archive, digest, verifyArchive} from './build/archive.mjs'
 import {brand} from './build/branding.mjs'
 
@@ -78,7 +79,8 @@ async function verify(base) {
   if (readFileSync(zip + '.sha256', 'utf8').trim() !== expected) throw Error('ZIP checksum mismatch')
   const folder = flags.includes('--extract')
     ? mkdtempSync(join(directory(check, 'unpacked'), 'release-')) : null
-  console.log('Verified', verifyArchive(zip, join(base, name), folder), 'files')
+  const count = verifyArchive(zip, join(base, name), folder)
+  console.log(styleText('blueBright', `[OK] ZIP の整合性を確認しました（${count} ファイル）。`))
   if (folder) {
     writeFileSync(join(check, 'extracted.txt'), relative(root, join(folder, name, name + '.exe')))
   }
@@ -113,7 +115,7 @@ function publish(base, dist, files) {
     for (const file of backedUp) renameSync(join(old, file), join(dist, file))
     throw error
   }
-  console.log('Ready', join(dist, name))
+  console.log(styleText('blueBright', '[OK] 配布用フォルダーを作成しました: ' + join(dist, name)))
 }
 
 const check = directory(root, '.check')
@@ -126,7 +128,9 @@ if (flags.includes('--check-only')) {
   build(base)
   const files = [name]
   if (flags.includes('--zip')) {
-    console.log(await archive(join(base, name), join(base, zipName)))
+    const zip = await archive(join(base, name), join(base, zipName))
+    console.log(styleText('blueBright', `[OK] ZIP を作成しました: ${zip.file}（${zip.files} ファイル、${zip.bytes} バイト）`))
+    console.log(styleText('greenBright', '[INFO] SHA-256: ' + zip.sha256))
     await verify(base)
     files.push(zipName, zipName + '.sha256')
   }

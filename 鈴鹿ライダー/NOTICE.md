@@ -12,6 +12,6 @@
 
 | ソフトウェア | 著作権表示・ライセンス |
 | --- | --- |
-| Electron 44.9.0 | `LICENSE` |
+| Electron（同梱版は `version` を参照） | `LICENSE` |
 | Chromium および関連ソフトウェア | `LICENSES.chromium.html` |
 | Three.js 0.185.1（MIT License） | `resources/app/node_modules/three/LICENSE` |

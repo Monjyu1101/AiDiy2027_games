@@ -45,7 +45,11 @@ python _start.py --no-devtools
 
 ## 起動と確認
 
-初回は `python _setup.py` が [ロックファイル](../package-lock.json) に従って依存関係と Electron 本体を導入します。キャッシュがない場合はネット接続が必要です。`_start.py` と `_build.py` からも、不足している依存関係を導入できます。
+初回は `python _setup.py` でこの作品の `node_modules/` に依存関係を導入します。キャッシュがない場合はネット接続が必要です。`_start.py` と `_build.py` からも、不足している依存関係を導入できます。
+
+セットアップと単体 EXE のビルドでは、[ロックファイル](../package-lock.json) の版を下限に Electron の最新安定版を確認します。メジャー更新も対象です。版情報は5分間、Windows x64 用の ZIP はクリーンアップ後も `%USERPROFILE%\.aidiy\cache\electron` に保存します。接続できないときは導入済みの版かロックファイルの版を使います。
+
+依存関係に変更がなければセットアップを省略します。ソース・素材・同梱文書・Electron の版と作成済みの EXE が前回と一致すれば、再ビルドも省略します。`python _build.py --verify` はその場合も既存の EXE のコピーを検証します。作り直すときは `python _build.py --force` を使います。
 
 | 目的 | コマンド |
 | --- | --- |
@@ -90,13 +94,13 @@ python _start.py --no-devtools
 | 形式 | コマンド | 出力 |
 | --- | --- | --- |
 | 単体 EXE | `python _build.py` | `bin/ドッグファイター.exe` |
-| 動作確認済みの単体 EXE | `python _build.py --verify` | 合格後に同じ EXE を置き換え |
+| 動作確認済みの単体 EXE | `python _build.py --verify` | 新規作成時は合格後に配置 |
 | フォルダー | `npm.cmd run build` | `dist/ドッグファイター/` |
 | フォルダーと ZIP、SHA-256 | `npm.cmd run release` | `dist/ドッグファイター-win-x64.zip` と `.sha256` |
 
 単体 EXE は未署名で、起動時に Windows の一時フォルダーに展開し、終了時に展開先を削除します。Windows x64、WebGL 2、単体 EXE には .NET Framework 4.8 が必要です。開発用の Python、Node.js、npm は配布先で不要です。
 
-ビルドは毎回空の作業フォルダーで行い、`docs/manual.txt` を「はじめに.txt」として、`NOTICE.md` を同名で同梱します。`npm.cmd run build` と `npm.cmd run release` は `dist/ドッグファイター/` 全体を置き換えます。`npm.cmd run build` だけでは既存の ZIP は更新されません。
+単体 EXE の新規作成時は空の作業フォルダーを使い、`docs/manual.txt` を「はじめに.txt」として、`NOTICE.md` を同名で同梱します。`npm.cmd run build` と `npm.cmd run release` は `dist/ドッグファイター/` 全体を置き換えます。`npm.cmd run build` だけでは既存の ZIP は更新されません。
 
 **クリーンアップは配布用 EXE とデバッグ記録も削除します。** ゲームを終了し、`python _cleanup.py --dry-run` で対象を確認してください。必要なものを退避してから `python _cleanup.py` を実行します。
 

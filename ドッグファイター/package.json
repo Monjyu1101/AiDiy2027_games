@@ -38,7 +38,7 @@
     "bench": "electron . --bench"
   },
   "devDependencies": {
-    "electron": "44.9.0",
+    "electron": ">=45.8.3",
     "three": "0.185.1"
   }
 }
