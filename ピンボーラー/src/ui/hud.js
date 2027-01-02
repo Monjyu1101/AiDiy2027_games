@@ -161,10 +161,12 @@ function focusKey(c, m, w, y, pad) {
   label(c, '球を切替   ' + current + '/' + m.balls.length, w - 147, y + 18, 15, GOLD)
 }
 
+const radarX = w => w - 134
+
 function flipperGuide(c, app, w, h) {
   const m = app.match, focus = m.ball
   if (!app.settings.hints || m.phase !== 'live' || !focus) return
-  const swap = !app.table && app.settings.follow
+  const swap = app.input.swapped
   const first = m.number === 1 && m.stats.strikes === 0 && !focus.ride && focus.life < HZ * 7
   const {sides, rescue} = app.hud.guide
   if (rescue && app.page === 'play') {
@@ -175,22 +177,26 @@ function flipperGuide(c, app, w, h) {
   }
   for (const [i, f] of m.bats.entries()) {
     const {urgency, now} = sides[i]
+    const left = swap ? f.side > 0 : f.side < 0
+    const main = f.side < 0 ? FROST : PEACH
+    const latched = f.held && app.page === 'play' && app.input.fixed(1 << i)
+    const name = latched ? 'HOLD' : app.pad ? (left ? 'LB' : 'RB') : (left ? '←' : '→')
+    // The map stays in table coordinates even when the main view turns around.
+    if (!app.table && app.settings.radar && app.page === 'play') {
+      cap(c, name, radarX(w) + f.side * 25, h - 27, latched ? 46 : 36, 22,
+        f.held ? main : INK, f.held ? INK : main)
+    }
     if (!(first || urgency > 0 || f.held)) continue
-    const key = f.side * (swap ? -1 : 1)
-    const left = key < 0
-    const s = app.table ? f.side : app.settings.follow ? key : -key
+    const s = app.view.director.reversed ? -f.side : f.side
     const offset = Math.max(w*.181, m.balls.length>1 ? 52+224*Math.min(1,w/1230) : 0)
     const x = app.table ? s < 0 ? Math.max(83, w * .5 - 397) : Math.min(w - 83, w * .5 + 397) :
       w / 2 + s * offset
     const y = app.table ? h - 159 : app.page === 'play' ? h - 64 : h - 101
-    const main = f.side < 0 ? FROST : PEACH
     c.save()
     c.globalAlpha = f.held ? 1 : Math.max(urgency, first ? .83 : 0)
     const bg = now ? GOLD : f.held ? main : PANEL
     const col = now || f.held ? INK : WHITE
     panel(c, x - 50, y - 23, 100, 46, bg, now ? WHITE : main, 10)
-    const latched = f.held && app.page==='play' && app.input.fixed(1<<i)
-    const name = latched ? 'HOLD' : app.pad ? (left ? 'LB' : 'RB') : (left ? '←' : '→')
     cap(c,name,x,y-1,latched?69:48,29,bg,col)
     if (!app.table) {
       c.lineWidth = 3
@@ -541,7 +547,7 @@ export class Hud {
     if (app.page === 'play' && !app.practice?.waiting) focusKey(c, m, w, app.practice ? 140 : 96, pad)
     if (!table && app.settings.radar) {
       const help = hints && app.page === 'play' && !app.practice?.waiting ? this.guide : null
-      this.radar.paint(c, w - 134, h - 139, 1, m, app.view.director, this.elapsed, this.aim, help)
+      this.radar.paint(c, radarX(w), h - 139, 1, m, app.view.director, this.elapsed, this.aim, help)
     }
     if (m.phase === 'ready' && app.page !== 'continue') {
       launch(c, app, table ? 19 : w / 2 - 190, h - (app.page === 'play' ? 150 : 181))

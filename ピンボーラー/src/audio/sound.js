@@ -158,7 +158,7 @@ export class Sound {
     if (type === 'lane') rate = [1, 1.12246, 1.33484][id]
     if (type === 'target') rate = [1, 1.12246, 1.33484][id % 3]
     if (type === 'flip' || type === 'release' || type==='nudge') {
-      const swap = !director.table && this.settings.follow
+      const swap = director.reversed && this.settings.follow
       pan = id * (swap ? -.52 : .52)
     }
     if (!director.table) {

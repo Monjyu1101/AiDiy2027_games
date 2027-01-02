@@ -24,10 +24,11 @@ const padPhoto = {
 const lensKeys = new Set([...navigation,'Equal','Minus','NumpadAdd','NumpadSubtract'])
 const axis = v => Math.abs(v)>.18 ? Math.sign(v)*(Math.abs(v)-.18)/.82 : 0
 
-export function physicalSwitch(code, table, follow) {
+export function physicalSwitch(code, swapped) {
   const bit = active[code] || 0
-  if (!table && follow && (bit === LEFT || bit === RIGHT)) return bit === LEFT ? RIGHT : LEFT
-  if (!table && follow && (bit === NUDGE_L || bit === NUDGE_R)) return bit === NUDGE_L ? NUDGE_R : NUDGE_L
+  if (!swapped) return bit
+  if (bit === LEFT || bit === RIGHT) return bit === LEFT ? RIGHT : LEFT
+  if (bit === NUDGE_L || bit === NUDGE_R) return bit === NUDGE_L ? NUDGE_R : NUDGE_L
   return bit
 }
 
@@ -181,6 +182,11 @@ export class Input {
     }
   }
 
+  get swapped() {
+    const {table, settings, view} = this.app
+    return !table && settings.follow && view.director.reversed
+  }
+
   press(source, code, pad) {
     const {app} = this
     app.activity()
@@ -188,19 +194,17 @@ export class Input {
     app.unlock()
     if (app.photo && source.startsWith('k') && lensKeys.has(code)) this.photoKeys.add(code)
     if (app.page === 'play' && active[code]) {
-      const bit = physicalSwitch(code, app.table, app.settings.follow)
-      if (app.practice?.waiting) {
+      const swapped = this.swapped
+      const bit = physicalSwitch(code, swapped)
+      const flipper = bit === LEFT || bit === RIGHT
+      if (app.practice?.waiting && !flipper) {
         if (bit === FIRE) app.beginPractice()
-        else if (bit === LEFT || bit === RIGHT) {
-          this.down.set(source,bit)
-          this.latches.set(source,app.table)
-        }
         return
       }
       if (bit === FIRE) app.rearm = false
       this.down.set(source, bit)
-      if (bit === LEFT || bit === RIGHT) this.latches.set(source,app.table)
-      this.taps |= bit
+      if (flipper) this.latches.set(source, swapped)
+      if (!app.practice?.waiting) this.taps |= bit
     } else app.key(code)
   }
 
@@ -210,9 +214,9 @@ export class Input {
   }
 
   fixed(bit) {
-    if (!this.app.settings.follow) return false
+    const swapped = this.swapped
     for (const [source,value] of this.down) {
-      if (value===bit && this.latches.get(source)!==this.app.table) return true
+      if (value === bit && this.latches.get(source) !== swapped) return true
     }
     return false
   }

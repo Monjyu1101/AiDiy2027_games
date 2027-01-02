@@ -9,8 +9,8 @@ import {copyMatch, Recorder, Playback, validTape} from '../src/sim/replay.js'
 import {saveBreak, restoreBreak} from '../src/sim/resume.js'
 
 test('nudge uses the same return-side mapping as the flippers, with up always uphill', () => {
-  for (const table of [true,false]) for (const follow of [true,false]) {
-    const bit = code => physicalSwitch(code,table,follow)
+  for (const swap of [false,true]) {
+    const bit = code => physicalSwitch(code,swap)
     assert.equal(bit('KeyW'),NUDGE_UP)
     assert.equal(bit('ArrowUp'),NUDGE_UP)
     assert.equal(bit('KeyQ'),bit('ArrowLeft')===LEFT?NUDGE_L:NUDGE_R)

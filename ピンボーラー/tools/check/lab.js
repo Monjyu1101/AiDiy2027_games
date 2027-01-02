@@ -159,6 +159,10 @@ export function install(app) {
     }
     try {
       poll()
+      poll(4)
+      if (app.input.sample() !== 1) throw Error('Pad left at launch')
+      poll(5)
+      if (app.input.sample() !== 2) throw Error('Pad right at launch')
       poll(4, 5)
       if (!app.pad || app.input.sample() !== 3) throw Error('Pad shoulder buttons')
       poll(3)

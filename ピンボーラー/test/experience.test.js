@@ -13,21 +13,85 @@ import {Input, physicalSwitch} from '../src/input.js'
 import {DEFAULTS} from '../src/profile.js'
 import {guidedPlay} from '../tools/sim/cues.mjs'
 
-test('the screen-relative mapping swaps only the flippers in ball view', () => {
-  for (const key of ['ArrowLeft','ShiftLeft','KeyA','KeyZ']) {
-    assert.equal(physicalSwitch(key,false,true), RIGHT)
-    assert.equal(physicalSwitch(key,true,true), LEFT)
-    assert.equal(physicalSwitch(key,false,false), LEFT)
+function liveInput(m, table = false) {
+  const input = Object.assign(Object.create(Input.prototype), {
+    app:{match:m, settings:{...DEFAULTS}, view:{director:new Director()}, page:'play', table,
+      activity(){}, usePad(){}, unlock(){}},
+    down:new Map(), latches:new Map(), padButtons:new Set(), photoKeys:new Set()
+  })
+  input.release()
+  return input
+}
+
+test('all flipper bindings share one mapping without changing launch or focus', () => {
+  for (const swap of [false,true]) {
+    for (const key of ['ArrowLeft','ShiftLeft','KeyA','KeyZ']) {
+      assert.equal(physicalSwitch(key,swap), swap ? RIGHT : LEFT)
+    }
+    for (const key of ['ArrowRight','ShiftRight','KeyD','Slash']) {
+      assert.equal(physicalSwitch(key,swap), swap ? LEFT : RIGHT)
+    }
+    assert.equal(physicalSwitch('Space',swap), FIRE)
+    assert.equal(physicalSwitch('KeyC',swap), FOCUS)
+    assert.equal(physicalSwitch('KeyV',swap), 0)
   }
-  for (const key of ['ArrowRight','ShiftRight','KeyD','Slash']) {
-    assert.equal(physicalSwitch(key,false,true), LEFT)
-    assert.equal(physicalSwitch(key,true,true), RIGHT)
-    assert.equal(physicalSwitch(key,true,false), RIGHT)
+})
+
+test('presses follow the rendered sides, holds survive turns, and table controls stay fixed', () => {
+  const m = new Match(), input = liveInput(m)
+  const {app} = input, {director} = app.view
+  const draw = () => director.update(m,app.table,1/60,16/9)
+  const press = () => input.press('kArrowLeft','ArrowLeft',false)
+  draw()
+  assert.equal(input.swapped,false)
+  m.launch(.45)
+  Object.assign(m.ball,{inLane:false,x:0,z:5,vx:0,vz:-20})
+  draw()
+  press()
+  assert.equal(input.sample(),LEFT)
+  m.ball.vz = 20
+  draw()
+  assert.equal(input.swapped,false) // The camera is still turning.
+  for (let i=0; i<30; i++) {
+    m.step(input.sample())
+    draw()
   }
-  for (const table of [true,false]) {
-    assert.equal(physicalSwitch('Space',table,true), FIRE)
-    assert.equal(physicalSwitch('KeyC',table,true), FOCUS)
-    assert.equal(physicalSwitch('KeyV',table,true), 0)
+  const screenX = f => new Vector3(f.x,.5,f.z).project(director.camera).x
+  assert.ok(screenX(m.bats[1]) < screenX(m.bats[0]))
+  assert.equal(input.sample(),LEFT)
+  assert.ok(input.fixed(LEFT))
+  input.lift('kArrowLeft')
+  press()
+  assert.equal(input.sample(),RIGHT)
+  assert.ok(!input.fixed(RIGHT))
+  input.release()
+  app.settings.follow = false
+  press()
+  assert.equal(input.sample(),LEFT)
+  input.release()
+  app.settings.follow = true
+  app.table = true
+  draw()
+  assert.ok(screenX(m.bats[0]) < screenX(m.bats[1]))
+  press()
+  assert.equal(input.sample(),LEFT)
+  assert.ok(!input.fixed(LEFT))
+})
+
+test('left still hits the leftmost visible bat on oblique and banked multiball returns', () => {
+  // One ball looks across the table from the side, the other rides the loop.
+  for (const [seed,frame] of [[21,8080],[650,8556]]) {
+    const m = new Match({seed}), pilot = new Pilot(seed,.80), input = liveInput(m)
+    const {director} = input.app.view
+    for (let tick=0; tick<=frame; tick++) {
+      m.step(pilot.read(m))
+      if (tick % 4 === 0) director.update(m,false,1/60,16/9)
+    }
+    const [blue,red] = m.bats.map(f => new Vector3(f.x,.5,f.z).project(director.camera))
+    assert.ok(m.balls.length > 1 && red.x < blue.x)
+    assert.ok([blue,red].every(p => p.toArray().every(v => Math.abs(v) <= 1)))
+    input.press('kArrowLeft','ArrowLeft',false)
+    assert.equal(input.sample(),RIGHT)
   }
 })
 
@@ -72,11 +136,7 @@ test('the opening spiral, gate and first return work with a tap between physics 
     for (const table of [false,true]) {
       const m = new Match({seed:51, slow:DEFAULTS.slow})
       const guide = new Guide()
-      const input = Object.assign(Object.create(Input.prototype), {
-        app:{match:m, settings:DEFAULTS, page:'play', table, activity(){}, usePad(){}, unlock(){}},
-        down:new Map(), latches:new Map(), padButtons:new Set(), photoKeys:new Set()
-      })
-      input.release()
+      const input = liveInput(m,table)
       // Both edges can land before the next simulation tick in slow motion.
       function tap(code) {
         input.press('k'+code,code,false)
@@ -85,6 +145,7 @@ test('the opening spiral, gate and first return work with a tap between physics 
       input.press('kSpace','Space',false)
       let elapsed = 0, chime = 0, cue = 0, rung = false, swung = false
       for (let frame = 1; frame <= fps*6 && !m.stats.strikes; frame++) {
+        input.app.view.director.update(m,table,1/fps,16/9)
         if (frame / fps > 1.12) input.lift('kSpace')
         if (!cue && guide.update(m).sides[1].now) cue = frame
         if (chime && !rung && (frame - chime) / fps >= .25) {

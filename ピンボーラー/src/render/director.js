@@ -2,7 +2,7 @@ import {Matrix4, PerspectiveCamera, Quaternion, Vector3} from '../three.js'
 import {clamp, damp, RAD, smooth, wrapAngle} from '../math.js'
 import {makeFrame, RAILS, sampleRail} from '../sim/rails.js'
 import {GATES} from '../sim/rings.js'
-import {R} from '../sim/table.js'
+import {BAT, R} from '../sim/table.js'
 import {DT} from '../sim/physics.js'
 
 const Y = new Vector3(0, 1, 0), ZERO = new Vector3()
@@ -30,6 +30,26 @@ function sightLine(rail) {
 
 const sights = RAILS.map(sightLine)
 
+// Project the resting centres so lifting a bat cannot change the controls.
+// A banked or off-centre view can put them in the opposite order to the yaw.
+const batX = BAT.x - Math.cos(BAT.rest) * BAT.length / 2
+const batZ = BAT.z + Math.sin(BAT.rest) * BAT.length / 2
+const leftBat = new Vector3(), rightBat = new Vector3()
+const onScreen = p => Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) <= 1
+
+function reversedView(camera, previous) {
+  leftBat.set(-batX, R, batZ).project(camera)
+  rightBat.set(batX, R, batZ).project(camera)
+  if (onScreen(leftBat) && onScreen(rightBat)) {
+    const gap = rightBat.x - leftBat.x
+    return Math.abs(gap) < .04 ? previous : gap < 0
+  }
+  // With the bats out of view, follow the rendered camera, not the ball's
+  // instantaneous velocity. Keep the previous order while nearly side-on.
+  const rightX = camera.matrixWorld.elements[0]
+  return Math.abs(rightX) < .12 ? previous : rightX < 0
+}
+
 // Heading belongs to the trajectory, never to the rotating skin of the ball.
 export class Director {
   constructor() {
@@ -40,6 +60,7 @@ export class Director {
 
   reset() {
     this.key = ''
+    this.reversed = false
     this.yaw = this.roll = this.kick = this.danger = 0
     this.lastRide = -1
     this.change = 0
@@ -74,6 +95,7 @@ export class Director {
     }
     c.updateProjectionMatrix()
     c.updateMatrixWorld()
+    this.reversed = !table && !b.inLane && reversedView(c, !snap && this.reversed)
   }
 
   overhead(aspect,controls = false) {
