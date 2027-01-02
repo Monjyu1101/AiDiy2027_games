@@ -68,7 +68,8 @@ python _start.py --no-devtools
 ## サウンドと車内視点
 
 - `src/audio/sound.js` の `mixDefaults` で音量の初期値を管理します。`motor.js` のエンジン合成を AudioWorklet とループ再生で共有します。発進前の回転計と音は `engineDemand` を参照します。
-- メニュー曲「Asahi」のマスターは `node tools/assets/music.mjs` で `.check/audio-lab/theme.wav` に書き出せます。FFmpeg がある環境では `--encode` を加えて配布用 Ogg を更新できます。デスクトップ版は `electron/menu-track.cjs` からこの曲だけを読み込み、コースを準備する間に48 kHzのステレオ音声に展開します。全体または曲の音量が0％のときは、音量を上げるまで読み込みを待ちます。
+- メニュー曲「Asahi」のマスターは `node tools/assets/music.mjs` で `.check/audio-lab/theme.wav` に書き出せます。FFmpeg がある環境では `--encode` を加えて配布用 Ogg を更新できます。走行曲「Gravel Comet」は `assets/audio/gravel.ogg` に完成音源を収録しています。
+- `electron/music.cjs` が読み込むのは `asahi` と `gravel` の2曲です。`src/audio/music.js` で初回だけ48 kHzのステレオに展開します。走行曲は発進前に準備し、メニュー曲と別々に再生位置を記録します。全体音量または BGM が0％の間は新たに曲を読み込みません。
 - `npm.cmd run verify -- --audition` は、車外と車内で同じ5秒間の試聴を再生し、それぞれに1秒の余韻を取って `.check/drive.wav` にまとめます。各区間の信号と停止後の無音を確認します。
 - `npm.cmd run verify` は設定画面、試聴、44.1 kHz と 48 kHz のオフライン出力、エンジンの代替再生を検査します。画面を表示するには `npm.cmd run verify -- --visible` を使います。配布版は `--verify --visible` でタイトル、曲、試聴、発進、ジャンプ、着地、車内視点を検査します。
 - `npm.cmd run roadtest -- --seconds=600` で10分間、ウィンドウを表示して走行します。テスト中はスピーカー出力を消音し、最終段の左右の信号を間欠的に採取します。`.check/` 内のセッション別の `run.jsonl` に音声の状態、ピーク、実効値、動作中の音源数を記録します。

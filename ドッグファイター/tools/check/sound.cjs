@@ -74,8 +74,8 @@ module.exports=async({win,run,has,output,report,snap,until})=>{
     }
     assert.ok(readings.allPaused)
     assert.deepEqual(readings.musicOff.songs,[])
-    for(const id of ['hangar','skyline','rapidReturn','musicBack','musicResumed']) {
-      assert.deepEqual(readings[id].songs,[id==='skyline'?'battle':'menu'],id)
+    for(const id of ['hangar','skyline','breaklight','rapidReturn','musicBack','musicResumed']) {
+      assert.deepEqual(readings[id].songs,[id==='skyline'?'battle':id==='breaklight'?'ace':'menu'],id)
       assert.ok(readings[id].peak>.0005,id)
     }
     return

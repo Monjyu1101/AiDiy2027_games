@@ -24,8 +24,12 @@ if(matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0)touch
 
 function speakerState(){
   speaker.setAttribute('aria-pressed',String(!!audio))
-  speaker.title=audio?'音をオフにする (M)':'音をオンにする (M)'
+  speaker.title=audio?'BGM・効果音をオフにする (M)':'BGM・効果音をオンにする (M)'
   $('audioLabel').textContent=audio?'ON':'OFF'
+}
+function soundtrack(){
+  const active=foreground()
+  audio?.score(active&&state==='title',active&&driving()&&countdown<=0)
 }
 function silence(immediate=false){
   const old=audio
@@ -33,8 +37,8 @@ function silence(immediate=false){
   speakerState()
   const ctx=old?.ctx
   if(!ctx||ctx.state==='closed')return
-  old.menu(false)
-  const close=()=>ctx.close().catch(()=>{})
+  old.score()
+  const close=()=>{old.closeMusic();ctx.close().catch(()=>{})}
   if(immediate||ctx.state!=='running'||!old.out){close();return}
   old.out.gain.cancelAndHoldAtTime(ctx.currentTime)
   old.out.gain.linearRampToValueAtTime(0,ctx.currentTime+.012)
@@ -53,7 +57,7 @@ async function toggleSound(){
     channel.click()
     await ready
     if(channel!==audio)return
-    channel.menu(state==='title'&&foreground())
+    soundtrack()
     refresh()
   }catch{
     if(channel===audio){
@@ -80,7 +84,7 @@ function screen(value){
   $('countdown').hidden=$('message').hidden=$('recover').hidden=true
   noticeTime=menuAge=previousTime=0
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur()
-  audio?.menu(value==='title'&&foreground())
+  soundtrack()
   refresh()
 }
 function notify(label,duration=1.2){
@@ -104,6 +108,7 @@ function start(demo=false){
   hud=true
   view=0;world.setView(view)
   countdown=demo?1:3
+  audio?.prepareRace()
   bank=0;autoView=demo&&!reduced.matches;previousCount=4
   screen(demo?'demo':'playing')
 }
@@ -232,14 +237,14 @@ function bindControls(){
     if(test)return
     if(state==='playing')pause()
     audio?.mute()
-    audio?.menu(false)
+    audio?.score()
     audio?.ctx?.suspend().catch(()=>{})
   }
   function focus(){
     if(!foreground())return
     previousTime=menuAge=0
     audio?.ctx?.resume().catch(()=>{})
-    audio?.menu(state==='title')
+    soundtrack()
     refresh()
   }
   addEventListener('blur',lost)
@@ -267,7 +272,7 @@ function update(dt){
   countdown-=dt
   if(Math.abs(countdown)<1e-9)countdown=0
   const n=Math.max(0,Math.ceil(countdown-1e-9))
-  if(n<previousCount){previousCount=n;audio?.start(n)}
+  if(n<previousCount){previousCount=n;audio?.start(n);if(!n)soundtrack()}
   const streak=race.streak
   bank+=Math.max(0,dt-Math.max(0,before))
   while(bank+1e-10>=STEP&&!race.done){
@@ -340,7 +345,7 @@ function getState(){
     gas:b.gas,brake:b.brake,off:b.off,turn:b.turn,rpm:b.displayRpm??b.rpm,passes:race.passes,
     cars:race.all.map(o=>({id:o.id,s:o.s,offset:o.d,finish:o.finished})),
     voice:!audio?'off':audio.motor?.node?'worklet':audio.motor?.loops?'samples':'loading',
-    music:!!audio?.music?.track?.source,audioState:audio?.ctx?.state||'off'}
+    music:!!audio?.music?.track?.source,roadMusic:!!audio?.roadMusic?.track?.source,audioState:audio?.ctx?.state||'off'}
 }
 async function loading(label){
   $('loadLabel').textContent=label

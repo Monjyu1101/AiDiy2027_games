@@ -18,7 +18,7 @@ npm.cmd run check
 | コース・敵・難易度 | `npm.cmd run simulate` | 地形と戦闘が進行を妨げない |
 | ショップ・ステージ移動 | `npm.cmd run tour` | 店や各地域の表示からエンディングまで進める |
 | 冒険の書 | `npm.cmd run storage` | 別プロセスで強化や所持金を読み出せる |
-| 表示・音 | `npm.cmd run sizes`、`npm.cmd run sound` | 文字やボタンの領域、効果音の再生と音量が適切 |
+| 表示・音 | `npm.cmd run sizes`、`npm.cmd run sound` | 文字やボタンの領域に収まり、全9曲と効果音49種を読み込める。星竜戦で専用曲に切り替わり、音が割れない |
 | 商品とガイド | `npm.cmd run guide-test` | ゲームとガイドで価格とアイコンが一致し、買い物メモを操作できる |
 
 ### 最初の買い物を試す

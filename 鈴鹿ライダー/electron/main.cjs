@@ -5,6 +5,7 @@ const fs=require('node:fs')
 
 const identity=require('./identity.cjs')
 const {debug,root}=identity
+require('./music.cjs')(root)
 const check=process.argv.includes('--verify')
 const visibleCheck=check&&process.argv.includes('--visible')
 const output=path.join(process.cwd(),'.check')
@@ -145,6 +146,12 @@ async function verify(){
       const title=await snap('standalone')
       await run('test.app.key("Enter");test.app.key("Enter");test.app.frame(3.25);window.dispatchEvent(new KeyboardEvent("keydown",{code:"KeyW"}));test.app.frame(3.9)')
       if(!await run('test.app.state.s>10 && test.app.state.status==="driving"'))throw Error('No forward motion')
+      // 単体 EXE にも走行曲が入り、カウントダウン後に正しい区間で再生されることを確認。
+      const track='test.app.sound.roadMusic.track'
+      for(let i=0;i<80&&!await run(track+'.source?.buffer?.duration');i++)await delay(100)
+      const loop=await run('(()=>{const s='+track+'.source;return s&&[s.loop,s.loopStart,s.loopEnd]})()')
+      if(!loop?.[0]||loop[1]!==20||Math.abs(loop[2]-100)>.01)throw Error('Packaged race music missing or invalid')
+      log('Packaged race music',loop)
       const race=await snap('standalone-race',title)
       const before=await run('test.app.state.o.view')
       await run('test.app.key("KeyV");test.app.frame(.02)')

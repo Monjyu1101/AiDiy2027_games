@@ -1,6 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Sound} from '../src/audio/sound.js'
+import {sortieMusic} from '../src/audio/music.js'
+import {mission} from '../src/sim/missions.js'
 import {Mixer,decode} from '../src/audio/mixer.js'
 import {effects} from '../src/audio/effects.js'
 import {readFileSync} from 'node:fs'
@@ -10,6 +12,17 @@ import {flightWarning} from '../src/sim/alerts.js'
 import {lightningPhase,rainAmount} from '../src/sim/weather.js'
 import {DEFAULTS} from '../src/profile.js'
 import {Vector3} from '../src/three.js'
+
+test('決戦曲は暁の決戦、エース対決、連続迎撃の隊長機登場以降に限る',()=>{
+  const choose=(mode,stage,wave=0)=>sortieMusic({mode,mission:mission({mode,stage}),wave})
+  assert.equal(choose('campaign',2),'battle')
+  assert.equal(choose('campaign',3),'ace')
+  assert.equal(choose('battle',3),'battle')
+  assert.equal(choose('ace',0),'ace')
+  assert.equal(choose('rush',0,2),'battle')
+  assert.equal(choose('rush',0,3),'ace')
+  assert.equal(choose('rush',0,4),'ace')
+})
 
 // Test policy here. Signal levels are measured in Electron with real Web Audio.
 function fixture() {

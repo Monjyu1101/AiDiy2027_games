@@ -29,7 +29,7 @@ app.whenReady().then(async()=>{
     return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)
   }
   ipcMain.handle('audio-bank',()=>audio('foley.bin'))
-  ipcMain.handle('score-music',(_,k)=>/^(dew|title|honey|chime|luna|boss|shop|dawn)$/.test(k)?audio(k+'.ogg'):null)
+  ipcMain.handle('score-music',(_,k)=>/^(dew|title|honey|chime|luna|boss|starweave|shop|dawn)$/.test(k)?audio(k+'.ogg'):null)
   wc.on('console-message',d=>{if(d.level==='error')report('console',d.message)})
   const run=s=>wc.executeJavaScript(s,true)
   const wait=ms=>new Promise(r=>setTimeout(r,ms))

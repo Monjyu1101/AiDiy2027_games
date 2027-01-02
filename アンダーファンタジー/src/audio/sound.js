@@ -6,7 +6,9 @@ export function sceneOf(a) {
   if(!g)return 'title'
   if(page==='ending')return 'dawn'
   if(page==='shop')return 'shop'
-  return g.arena?'boss':g.map.land.id
+  const area=g.map.land.id
+  if(!g.arena)return area
+  return area==='luna'?'starweave':'boss'
 }
 
 function bus(ctx,next,volume=1) {
@@ -108,7 +110,7 @@ export class Mixer {
     const out=bus(this.ctx,this.duck,0)
     source.connect(out)
     out.gain.setValueAtTime(0,t)
-    out.gain.linearRampToValueAtTime(1,t+(previous?.43:.67))
+    out.gain.linearRampToValueAtTime(id==='starweave'?1.18:1,t+(previous?.43:.67))
     const offset=previous==='shop'?(this.marks[id]||0):0
     this.loop={source,out,buffer:clip,at:t,offset}
     source.start(t,offset)

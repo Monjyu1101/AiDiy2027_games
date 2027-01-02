@@ -10,6 +10,7 @@ import {Menu} from './ui/menu.js'
 import {HUD} from './ui/hud.js'
 import {formatTime} from './ui/pages.js'
 import {Sound} from './audio/sound.js'
+import {sortieMusic} from './audio/music.js'
 import {clamp,mod} from './math.js'
 import {basis} from './sim/flight.js'
 
@@ -254,7 +255,7 @@ export class Game {
     this.quality.set(this.settings.quality)
     this.hud.reset()
     this.setPage(this.activeRun)
-    this.sound.musicMode('battle')
+    this.sound.musicMode(sortieMusic(this.sim))
     if(!demo&&config.mode!=='school')this.sound.speak(this.sim.mission.radio)
   }
   startDemo() {
@@ -264,6 +265,7 @@ export class Game {
   event(e,sim) {
     this.director.effects.event(e,sim)
     this.hud.event(e,sim)
+    if(e.type==='wave'&&e.wave===3)this.sound.musicMode(sortieMusic(sim))
     this.sound.event(e,sim,this.page==='replay'?RATE[this.replayRate]:1)
     if(e.type==='finish'&&this.page==='play'&&!this.heldDemo) {
       this.tape=this.recording?.tape()||null
@@ -338,7 +340,7 @@ export class Game {
     this.director.reset(0)
     this.quality.set(this.settings.quality)
     this.setPage('replay')
-    this.sound.musicMode('battle')
+    this.sound.musicMode(sortieMusic(this.sim))
   }
   leaveReplay() {
     this.playback=null
@@ -350,6 +352,7 @@ export class Game {
       this.sound.musicMode('menu')
       this.setPage('records','lastReplay')
     } else {
+      this.sound.musicMode(sortieMusic(this.sim))
       this.director.reset(2)
       this.setPage('results','replay')
     }
@@ -357,6 +360,7 @@ export class Game {
   seek(t) {
     this.sound.resetFlight()
     this.sim=this.playback.seek(t)
+    this.sound.musicMode(sortieMusic(this.sim))
     this.hud.reset()
     this.director.reset(this.director.mode)
     this.dirty=true

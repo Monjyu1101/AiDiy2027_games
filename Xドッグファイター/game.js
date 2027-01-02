@@ -71,6 +71,7 @@ function display(page) {
 function home() {
   game.demo=game.paused=false
   game.sim=null
+  sound.setStage(0)
   game.elapsed=game.after=0
   sound.resetFlight()
   hud.clear()
@@ -95,6 +96,7 @@ function engage(stage=0,previous=null) {
     baseScore:previous?.score||0,baseKills:previous?.kills||0}
   game.acc=game.after=0
   game.sim=new Battle(view.assets.field,config,onEvent)
+  sound.setStage(stage)
   hud.reset()
   director.reset(game.cockpit?1:0)
   if(previous)hud.announce(0,'第 '+(stage+1)+' 編隊　ミサイル補給完了')

@@ -59,7 +59,7 @@ test('hard lean or braking loads the tyres, dirt and kerbs have their own textur
 
 test('old volume settings retain missing defaults and preserve intentional zeroes',()=>{
   const mix=levels({rivalVolume:0,ambientVolume:-10,engineVolume:125})
-  assert.deepEqual(mix,{rivalVolume:0,engineVolume:100,ambientVolume:0,cueVolume:mixDefaults.cueVolume})
+  assert.deepEqual(mix,{rivalVolume:0,engineVolume:100,ambientVolume:0,cueVolume:mixDefaults.cueVolume,musicVolume:mixDefaults.musicVolume})
 })
 
 test('one recorded impact has only one leading edge during a slow-motion replay',()=>{

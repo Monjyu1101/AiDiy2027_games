@@ -1,7 +1,7 @@
 'use strict'
 const {contextBridge, ipcRenderer} = require('electron')
 contextBridge.exposeInMainWorld('desktop', {
-  menuTrack: () => ipcRenderer.invoke('menu-track'),
+  music: name => ipcRenderer.invoke('music-track', name),
   fullscreen: () => ipcRenderer.send('fullscreen'),
   quit: () => ipcRenderer.send('quit'),
 })

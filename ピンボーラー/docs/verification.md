@@ -19,7 +19,7 @@ npm.cmd run check
 | 台ゆらしとマルチボール | `node tools/sim/traffic.mjs 120 --vary --nudge` | 球がレールやほかの球に深く入り込まない |
 | カメラ | `node tools/sim/eyes.mjs 9 60` | 近距離でも視点が台や球にめり込まない |
 | 表示倍率と解像度 | `npm.cmd run sizes` | ボタンの文字や操作領域が画面内に収まる |
-| 音 | `npm.cmd run sound` | 左右の出力、音量の上限、消音を確認できる |
+| 音 | `npm.cmd run sound` | BGM 4曲と効果音48種を読み込み、通常・タイムアタック・龍星ラッシュの出力、左右、音量の上限、消音を確認できる |
 | 中断とリプレイ | `npm.cmd run storage` | 別プロセスから保存状態を再現できる |
 
 ### 手元での操作確認

@@ -5,6 +5,7 @@ const path=require('node:path')
 const root=path.resolve(__dirname,'../..')
 const identity=require('../../electron/identity.cjs')
 identity.register()
+require('../../electron/music.cjs')(root)
 const arg=k=>process.argv.find(a=>a.startsWith('--'+k+'='))?.split('=')[1]
 const seconds=Number(arg('seconds')||10800)
 const audible=process.argv.includes('--audible')

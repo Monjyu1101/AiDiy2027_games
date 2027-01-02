@@ -4,7 +4,7 @@ import {Powertrain} from '../../src/audio/powertrain.js'
 import {Race} from '../../src/sim/race.js'
 import {LENGTH} from '../../src/sim/track.js'
 import {mixMeter} from './mix-meter.js'
-import {MenuMusic,prepareMusic} from '../../src/audio/music.js'
+import {LoopMusic,prepareMusic} from '../../src/audio/music.js'
 
 function measure(buffer,start=0,end=buffer.duration){
   const rate=buffer.sampleRate
@@ -157,7 +157,7 @@ export async function checkMeter(){
 // end of the native 48 kHz loop on a 44.1 kHz output device.
 export async function checkMusic(){
   const rate=44100,ctx=new OfflineAudioContext(2,rate*2,rate)
-  const music=new MenuMusic(ctx,ctx.destination)
+  const music=new LoopMusic(ctx,ctx.destination)
   const pending=music.play(true)
   music.play(false)
   await pending

@@ -27,6 +27,18 @@ GitHub でソースを取得し、ZIP の場合は展開します。WebGL 2 対�
 
 3作品とも最初は消音です。音を出すには **M** を押します。ブラウザー版のプレイに Python や Node.js は不要です。
 
+## ゲームを彩る5曲
+
+曲名から作品内の音源（Ogg Vorbis）を開けます。Windows 版では「設定」の「BGM」または「音楽」で、効果音を残したまま曲の音量を変えられます。ブラウザー版では **M** で曲と効果音をまとめて切り替えます。
+
+| 作品 | 曲 | 聴きどころ |
+| --- | --- | --- |
+| 鈴鹿ラリー | [Gravel Comet](./鈴鹿ラリー/assets/audio/gravel.ogg) | 発進の合図から、跳ねるベースとギターでダートを駆け抜けます。 |
+| 鈴鹿ライダー | [Redline Bloom](./鈴鹿ライダー/assets/audio/redline.ogg) | 発進とともに、192 BPMのツーバスとツインギターが駆け抜けます。 |
+| ドッグファイター | [Break of Light](./ドッグファイター/assets/audio/breaklight.ogg) | 「エース対決」や最終任務に、弦と金管の旋律が重なります。 |
+| ピンボーラー | [Dragon Clock](./ピンボーラー/assets/audio/dragonclock.ogg) | タイムアタックの120秒を、軽快なシンセとベースが刻みます。 |
+| アンダーファンタジー | [Starweave](./アンダーファンタジー/assets/audio/starweave.ogg) | 「星降る地底宮」の守り手との戦いで、笛と弦が旋律を受け渡します。 |
+
 ## Windows で遊ぶ
 
 このリポジトリにはソースと素材を収録しています。**EXE はビルドすると作成されます。** Windows x64、WebGL 2 対応の描画環境、Python 3、Node.js x64 22.12 以降、npm を用意してください。単体 EXE の作成には .NET Framework 4.8 の C# コンパイラも使います。

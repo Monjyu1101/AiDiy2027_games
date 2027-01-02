@@ -101,7 +101,7 @@
 <nav id="tools" aria-label="ゲーム操作">
   <button type="button" class="tool" id="view" title="視点を切り替える (V)" aria-label="視点を切り替える" hidden><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.7"/></svg></button>
   <button type="button" class="tool" id="pauseBtn" title="一時停止 (P)" aria-label="一時停止" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
-  <button type="button" class="tool" id="speaker" title="音をオンにする (M)" aria-label="サウンド" aria-pressed="false" disabled>
+  <button type="button" class="tool" id="speaker" title="BGM・効果音をオンにする (M)" aria-label="BGM・効果音" aria-pressed="false" disabled>
     <svg viewBox="0 0 24 24"><use href="#sound"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q6.5 7 0 14"/></svg>
     <span id="audioLabel">OFF</span>
   </button>

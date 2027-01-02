@@ -10,6 +10,8 @@
 
 配布する HTML に必要なデータを埋め込んでいるため、実行時に元の作品を読み込むことはありません。
 
+「Redline Bloom」（`assets/redline.ogg`）は Windows 版「鈴鹿ライダー」用に OpenAI の Sound で生成し、ループ位置と音量を調整したオリジナル曲です。同じ音源を HTML に埋め込んでいます。
+
 ## Three.js
 
 3D 描画には Three.js 0.185.1 を使っています。元ゲームに同梱された npm パッケージの `build/three.module.min.js` と `build/three.core.min.js` を `vendor/` に複製し、ページのビルド時に必要なコードを埋め込んでいます。

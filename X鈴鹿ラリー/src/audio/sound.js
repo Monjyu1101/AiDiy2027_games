@@ -3,7 +3,7 @@ import {Powertrain} from './powertrain.js'
 import {RivalSound,relativeSound} from './rival-sound.js'
 import {Cues} from './cues.js'
 import {Surface} from './surface.js'
-import {MenuMusic} from './music.js'
+import {LoopMusic,prepareMusic} from './music.js'
 import {gears} from '../sim/race.js'
 
 export const mixDefaults={volume:35,engineVolume:85,rivalVolume:70,ambientVolume:75,cueVolume:75,musicVolume:35}
@@ -49,7 +49,6 @@ export class Sound {
   }
   async init(offline=null){
     if(this.ctx){
-      this.music?.resume()
       if(this.ctx.state==='suspended'&&!this.offline)await this.ctx.resume()
       return
     }
@@ -68,7 +67,10 @@ export class Sound {
     }
     const out=this.out=gain(comp,this.level)
     this.buses=Object.fromEntries(units.map(k=>[k,gain(out,busLevel(this.mix,k))]))
-    if(!offline)this.music=new MenuMusic(ctx,this.buses.musicVolume)
+    if(!offline){
+      this.music=new LoopMusic(ctx,this.buses.musicVolume)
+      this.roadMusic=new LoopMusic(ctx,this.buses.musicVolume,'race')
+    }
     const {engineVolume:car,rivalVolume:pack,ambientVolume:air,cueVolume:cues}=this.buses
     this.cues=new Cues(ctx,cues)
     const engine=this.engine=gain(car)
@@ -112,7 +114,21 @@ export class Sound {
     this.out.gain.setTargetAtTime(this.level,t,this.level?.024:.012)
     for(const k of units)this.buses[k].gain.setTargetAtTime(busLevel(this.mix,k),t,this.mix[k]?.024:.012)
   }
-  menu(active){this.music?.play(!!active&&this.level>0&&this.mix.musicVolume>0)}
+  score(menu=false,running=false){
+    this.music?.play(menu)
+    this.roadMusic?.play(running&&!menu)
+  }
+  prepareRace(){
+    if(!this.roadMusic)return
+    this.roadMusic.play(false)
+    this.roadMusic.track.pause()
+    this.roadMusic.track.offset=0
+    prepareMusic('race').catch(()=>{})
+  }
+  closeMusic(){
+    this.music?.close()
+    this.roadMusic?.close()
+  }
   select(){this.cues?.select()}
   click(){this.cues?.click()}
   pass(streak){this.cues?.pass(streak)}

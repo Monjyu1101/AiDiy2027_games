@@ -3,6 +3,7 @@ import {Ambience,noiseBank} from './ambience.js'
 import {Powertrain,runningRpm} from './powertrain.js'
 import {RivalSound} from './rival-sound.js'
 import {Cues} from './cues.js'
+import {LoopMusic,prepareMusic} from './music.js'
 import {Preview} from './preview.js'
 import {Mixer,fade,gain,levels,mixDefaults} from './mixer.js'
 
@@ -24,6 +25,10 @@ export class Sound {
     const ctx=this.ctx=offline||new AudioContext({latencyHint:'interactive'})
     this.offline=!!offline
     this.mixer=new Mixer(ctx,this.level,this.mix)
+    if(!offline){
+      this.music=new LoopMusic(ctx,this.mixer.buses.musicVolume)
+      this.roadMusic=new LoopMusic(ctx,this.mixer.buses.musicVolume,'race')
+    }
     const {engineVolume:bike,rivalVolume:pack,ambientVolume:air,cueVolume:cues}=this.mixer.buses
     this.cues=new Cues(ctx,cues,bike)
     const engine=this.engine=gain(ctx,bike)
@@ -49,6 +54,18 @@ export class Sound {
     this.level=clamp(value,0,1)
     if(mix)this.mix=levels(mix)
     this.mixer?.set(this.level,this.mix)
+  }
+  prepareRace(){
+    if(!this.roadMusic)return
+    this.roadMusic.play(false)
+    this.roadMusic.track.pause()
+    this.roadMusic.track.offset=0
+    if(this.level&&this.mix.musicVolume)prepareMusic('race').catch(()=>{})
+  }
+  score(menu=false,running=false){
+    const enabled=this.level>0&&this.mix.musicVolume>0
+    this.music?.play(enabled&&menu)
+    this.roadMusic?.play(enabled&&running&&!menu)
   }
   click(){this.cues?.click()}
   pass(streak){this.cues?.pass(streak)}

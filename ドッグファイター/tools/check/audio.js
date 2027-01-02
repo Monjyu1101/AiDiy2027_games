@@ -339,6 +339,8 @@ export async function transitions({app,step,key}) {
   app.start({mode:'flight',sky:0})
   step(.1)
   await music('skyline',3)
+  app.start({mode:'campaign',stage:3,difficulty:1,assist:0})
+  await music('breaklight',3)
   app.home()
   app.start({mode:'flight',sky:0})
   app.home()

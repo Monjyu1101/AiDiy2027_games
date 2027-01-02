@@ -1,5 +1,5 @@
 export const RATE=44100
-export const TRACKS=['title','dew','honey','chime','luna','boss','shop','dawn']
+export const TRACKS=['title','dew','honey','chime','luna','boss','starweave','shop','dawn']
 
 // Gains are relative, before the player's sliders. Delay rejects duplicates
 // such as several pickups landing together in the same simulation step.

@@ -204,7 +204,7 @@ if (!testing && !app.requestSingleInstanceLock()) {
     return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)
   })
   ipcMain.handle('score-music',async (event, song)=>{
-    if (event.sender !== win?.webContents || !['title','dew','honey','chime','luna','boss','shop','dawn'].includes(song)) return null
+    if (event.sender !== win?.webContents || !['title','dew','honey','chime','luna','boss','starweave','shop','dawn'].includes(song)) return null
     const data = await fs.promises.readFile(path.join(root, 'assets', 'audio', song + '.ogg'))
     return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)
   })

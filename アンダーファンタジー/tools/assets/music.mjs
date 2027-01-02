@@ -2,7 +2,7 @@ import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {scores} from './scores.mjs'
 import {Music} from './music-kit.mjs'
-import {TRACKS,RATE} from '../../src/audio/effects.js'
+import {RATE} from '../../src/audio/effects.js'
 import {stream,mod} from '../../src/math.js'
 
 const scales={
@@ -125,7 +125,8 @@ export function compose(name){
   }
   return track.render(march?1.06:1)
 }
-for(const name of TRACKS){
+// Starweave は同梱の録音を使う。譜面のある8曲だけを書き出す。
+for(const name of Object.keys(scores)){
   const args=process.argv.slice(2)
   if(args.length&&!args.includes(name))continue
   const data=compose(name)

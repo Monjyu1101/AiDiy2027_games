@@ -67,9 +67,11 @@ python _start.py --no-devtools
 
 ## サウンドの確認
 
+- `electron/music.cjs` は「Redline Bloom」（`assets/audio/redline.ogg`）を読み込みます。`src/audio/music.js` で音源を一度だけ展開し、テンポは192 BPMです。メニューは先頭から20秒までの16小節、走行時は20秒から100秒までの64小節をループします。`npm.cmd run verify` で各区間と試聴時の消音を検査します。
+
 - `npm.cmd run verify -- --visible` でゲーム画面を表示し、音量バーのドラッグ、試聴の停止、リプレイの速度変更まで確認します。音声はスピーカーに出さず、ゲーム内で波形を検査します。表示なしの検査ではマウスのドラッグを省きます。
 - `tools/check/audio-check.js` は Web Audio の出力から左右の音量、ピーク、ミュート、すぐに再開したときの出力を調べます。AudioWorklet が使える環境でも、別に 44.1 kHz の代替再生を通します。
-- `npm.cmd run roadtest -- --seconds=90 --audio` で表示中のゲームの最終出力を計測します。マイクや他のアプリの音は取得しません。`.check/endurance-*/run.jsonl` の `audio` に、前回の計測からの最大振幅（`peak`）、無音に近い秒数（`quiet`）、直近約0.1秒の実効値（`latest`）などを記録します。メニューや一時停止中の無音は正常です。
+- `npm.cmd run roadtest -- --seconds=90 --audio` で表示中のゲームの最終出力を計測します。マイクや他のアプリの音は取得しません。`.check/endurance-*/run.jsonl` の `audio` に、前回の計測からの最大振幅（`peak`）、無音に近い秒数（`quiet`）、直近約0.1秒の実効値（`latest`）などを記録します。BGM を0％にしたメニューや一時停止中の無音は正常です。
 - スピーカーでも確認する場合は `--audio` を `--audible` に替えます。新規のテストではゲーム内音量15％で開始します。通常のプロフィールは変更しません。
 - 配布版は `& '.\bin\鈴鹿ライダー.exe' --verify --visible` で起動し、走行、視点変更、ミキサー出力を確認できます。最後に `.check/run.log` の `packaged audio` と `PASS` を確認します。
 

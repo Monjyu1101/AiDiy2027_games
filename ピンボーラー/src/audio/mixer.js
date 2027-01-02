@@ -107,8 +107,8 @@ export class Mixer {
     for (const key of LOOPING) this.bed(key, 0)
   }
 
-  music(title, orbit, rush, at = this.time) {
-    for (const [id, v] of Object.entries({title, orbit, rush})) {
+  music(title, orbit, rush, dragonclock = 0, at = this.time) {
+    for (const [id, v] of Object.entries({title, orbit, rush, dragonclock})) {
       const tr = this.stems[id]
       if (tr && tr.volume !== v) toward(tr.gain.gain, tr.volume = v, at, v > 0 ? .16 : .078)
     }

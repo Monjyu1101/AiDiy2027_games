@@ -6,6 +6,8 @@
 
 画像素材の制作方法と使用箇所は、ソースの `docs/images.md` にまとめています。
 
+「Break of Light」（`assets/audio/breaklight.ogg`）は本作用に OpenAI の Sound で生成し、ループ位置と音量を調整したオリジナル曲です。
+
 ## 開発用スクリプト
 
 `_setup.py`、`_start.py`、`_cleanup.py` は、各ファイル冒頭に著作権表示と AiDiy 公開利用ライセンス v1.1 の記載があります。全文はソースの作品フォルダーにある `LICENSE` を参照してください。この3本は配布用のゲームには含まれません。

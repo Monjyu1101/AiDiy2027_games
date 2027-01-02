@@ -1,7 +1,8 @@
 import {clamp} from '../sim/track.js'
 
-export const mixDefaults={volume:35,engineVolume:85,rivalVolume:70,ambientVolume:75,cueVolume:75}
-const channels=['engineVolume','rivalVolume','ambientVolume','cueVolume']
+export const mixDefaults={volume:35,engineVolume:85,rivalVolume:70,ambientVolume:75,cueVolume:75,musicVolume:35}
+const channels=Object.keys(mixDefaults).filter(k=>k!=='volume')
+const levelOf=(mix,k)=>mix[k]/(k==='musicVolume'?100:mixDefaults[k])
 
 // Finish the fade at exactly zero, even if a slider changes direction mid-fade.
 export function fade(param,value,time){
@@ -43,12 +44,12 @@ export class Mixer {
     // The curve spans ±2, so scale by 1/2 before entering its ±1 domain.
     comp.connect(gain(ctx,this.output,.5))
     this.master=gain(ctx,comp,level)
-    this.buses=Object.fromEntries(channels.map(k=>[k,gain(ctx,this.master,mix[k]/mixDefaults[k])]))
+    this.buses=Object.fromEntries(channels.map(k=>[k,gain(ctx,this.master,levelOf(mix,k))]))
   }
   set(level,mix){
     const t=this.ctx.currentTime
     fade(this.master.gain,level,t)
-    for(const k of channels)fade(this.buses[k].gain,mix[k]/mixDefaults[k],t)
+    for(const k of channels)fade(this.buses[k].gain,levelOf(mix,k),t)
   }
 }
 

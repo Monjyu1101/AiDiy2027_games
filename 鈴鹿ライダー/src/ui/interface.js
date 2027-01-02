@@ -27,7 +27,7 @@ export const labels={
 }
 export const rounds=[1,2,3,5]
 const name={view:'視点',grid:'出走台数',level:'ライバルの強さ',assist:'運転サポート',quality:'画質',dusk:'時間帯',guide:'走行ライン',ghost:'ベストゴースト',stats:'FPS 表示',laps:'周回数',volume:'音量'}
-Object.assign(name,{volume:'全体音量',engineVolume:'自分のバイク',rivalVolume:'ライバル',ambientVolume:'風・路面・観客',cueVolume:'効果音・操作音'})
+Object.assign(name,{volume:'全体音量',engineVolume:'自分のバイク',rivalVolume:'ライバル',ambientVolume:'風・路面・観客',cueVolume:'効果音・操作音',musicVolume:'BGM'})
 name.tilt='視点の傾き'
 name.stage='区間'
 name.point='練習開始地点'

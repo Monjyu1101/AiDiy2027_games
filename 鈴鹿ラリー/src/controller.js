@@ -97,6 +97,7 @@ export function play(world,demoStart,testing=false,restore=!testing){
     bank=0;count=demo?1.9:3.25;lastBeep=4
     sound.init().catch(()=>{})
     configure()
+    sound.prepareRace()
     ui.driving(race,o,sessionBest())
     document.body.classList.add('play')
     if(demo){
@@ -273,7 +274,7 @@ export function play(world,demoStart,testing=false,restore=!testing){
   addEventListener('keyup',e=>held.delete(keyName(e)))
   function deactivate(){
     held.clear()
-    sound.menu(false)
+    sound.score()
     if(status==='mix')stopPreview()
     if(!demo&&status==='driving')pause()
     else sound.mute()
@@ -289,7 +290,8 @@ export function play(world,demoStart,testing=false,restore=!testing){
     if(audible)gamepad()
     const menu=status==='title'||status==='garage'||status==='config'||
       (origin!=='pause'||status==='mix')&&(status==='how'||status==='options'||status==='mix')
-    sound.menu(menu&&preview===null&&audible)
+    const running=status==='driving'&&count<=0||status==='replay'&&!frozen
+    sound.score(audible&&menu&&preview===null,audible&&running)
     elapsed+=dt
     frames++;span+=realTime
     if(status==='mix'&&preview!==null){

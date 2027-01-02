@@ -2,6 +2,7 @@ import {clamp,random,delta,under} from './track.js'
 import {Powertrain,runningRpm} from './powertrain.js'
 import {RivalSound} from './rival-sound.js'
 import {Cues} from './cues.js'
+import {LoopMusic,prepareMusic} from './music.js'
 
 export const mixDefaults={volume:35,engineVolume:85,rivalVolume:70,ambientVolume:75,cueVolume:75}
 const units=['engineVolume','rivalVolume','ambientVolume','cueVolume']
@@ -41,6 +42,11 @@ export class Sound {
       return g
     }
     const out=this.out=gain(comp,this.level)
+    if(!offline){
+      const bgm=gain(out,.35)
+      this.music=new LoopMusic(ctx,bgm)
+      this.roadMusic=new LoopMusic(ctx,bgm,'race')
+    }
     this.gate=gain(out)
     this.drive=gain(this.gate,1)
     this.buses=Object.fromEntries(units.map(k=>[k,gain(k==='cueVolume'?out:this.drive,this.mix[k]/mixDefaults[k])]))
@@ -103,6 +109,21 @@ export class Sound {
     this.out.gain.setTargetAtTime(this.level,t,.034)
     for(const k of units)this.buses[k].gain.setTargetAtTime(this.mix[k]/mixDefaults[k],t,.034)
   }
+  score(menu=false,running=false){
+    this.music?.play(menu)
+    this.roadMusic?.play(running&&!menu)
+  }
+  prepareRace(){
+    if(!this.roadMusic)return
+    this.roadMusic.play(false)
+    this.roadMusic.track.pause()
+    this.roadMusic.track.offset=0
+    prepareMusic('race').catch(()=>{})
+  }
+  closeMusic(){
+    this.music?.close()
+    this.roadMusic?.close()
+  }
   click(){this.cues?.click()}
   pass(streak){this.cues?.pass(streak)}
   start(n){
@@ -118,7 +139,8 @@ export class Sound {
   close(){
     const c=this.ctx
     if(!c||c.state==='closed')return
-    const dispose=()=>c.close().catch(()=>{})
+    this.score()
+    const dispose=()=>{this.closeMusic();c.close().catch(()=>{})}
     if(!this.out||c.state!=='running'){dispose();return}
     fade(this.out.gain,0,c.currentTime,.0025)
     setTimeout(dispose,36)

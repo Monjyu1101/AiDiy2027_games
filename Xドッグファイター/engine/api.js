@@ -15,7 +15,7 @@ export function installAPI({game:g,controls,sound,start,action,advance,draw,dire
       面番号:s?.config.stage||0,面名:'MISSION '+((s?.config.stage||0)+1),
       得点:s?.score||0,最高得点:g.best,経過:fixed(g.elapsed),
       視点:g.cockpit?'cockpit':'chase',HUD表示:g.showHud,サウンド:sound.enabled,
-      音声状態:sound.ctx?.state||'off',音源数:Object.keys(sound.mix?.samples||{}).length,
+      音声状態:sound.ctx?.state||'off',BGM:sound.music?.name||null,音源数:Object.keys(sound.mix?.samples||{}).length,
       自機:p?{
         pos:p.pos.toArray().map(round),速度:round(p.speed),速度kmh:round(p.speed*3.6),マッハ:fixed(p.speed/340),
         高度:round(p.pos.y),対地高度:round(p.agl),垂直速度:round(p.velocity.y),

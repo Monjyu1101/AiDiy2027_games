@@ -105,7 +105,7 @@ test('the embedded motor produces a bounded, non-silent waveform',()=>{
   }
 })
 
-test('standalone page includes day, trees, icon, script, license and OFF control',async()=>{
+test('standalone page includes day, trees, icon, music, script, license and OFF control',async()=>{
   const source=await readFile(new URL('../index.html',import.meta.url),'utf8')
   assert.ok(source.includes('<title>X鈴鹿ライダー</title>'))
   assert.ok(source.includes('id="audioLabel">OFF</span>'))
@@ -113,6 +113,8 @@ test('standalone page includes day, trees, icon, script, license and OFF control
   assert.equal(source.match(/<script\b/gi)?.length,1)
   assert.ok(!/<script\b[^>]*src\s*=|<link\b[^>]*href="(?!data:)/i.test(source))
   assert.ok(source.includes('data:image/png;base64,'))
+  const track=await readFile(new URL('../assets/redline.ogg',import.meta.url))
+  assert.ok(source.includes(track.toString('base64')))
   assert.equal(source.split('data:image/webp;base64,').length-1,2)
   assert.ok(source.includes('The MIT License'))
   assert.ok(!/\{\{(CODE|CSS|FAVICON|LICENSE)\}\}/.test(source))

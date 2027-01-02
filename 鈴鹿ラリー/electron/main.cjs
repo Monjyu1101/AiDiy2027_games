@@ -5,7 +5,7 @@ const fs=require('node:fs')
 
 const identity=require('./identity.cjs')
 const {debug,root}=identity
-require('./menu-track.cjs')(root)
+require('./music.cjs')(root)
 const check=process.argv.includes('--verify')
 const showCheck=check&&process.argv.includes('--visible')
 const output=path.join(process.cwd(),'.check')
@@ -164,6 +164,12 @@ async function verify(){
       if(!await run('test.app.state.status==="title" && test.app.state.preview===null'))throw Error('Preview did not stop')
       await run('test.app.key("Enter");test.app.setTestSeed(416);test.app.key("Enter");test.app.frame(3.25);window.dispatchEvent(new KeyboardEvent("keydown",{code:"KeyW"}));test.app.frame(3.9)')
       if(!await run('test.app.state.s>10 && test.app.state.status==="driving"'))throw Error('No forward motion')
+      // 単体 EXE にも走行曲が入り、カウントダウン後に正しい区間で再生されることを確認。
+      const track='test.app.audio.roadMusic.track'
+      for(let i=0;i<80&&!await run(track+'.source?.buffer?.duration');i++)await delay(100)
+      const loop=await run('(()=>{const s='+track+'.source;return s&&[s.loop,s.loopStart,s.loopEnd]})()')
+      if(!loop?.[0]||loop[1]!==0||Math.abs(loop[2]-200/3)>.01)throw Error('Packaged race music missing or invalid')
+      log('Packaged race music',loop)
       const race=await snap('standalone-race',title)
       await run('test.app.frame(3.6)')
       if(!await run('test.app.race.me.air>1 && test.app.race.me.flight>.2'))throw Error('No launch')

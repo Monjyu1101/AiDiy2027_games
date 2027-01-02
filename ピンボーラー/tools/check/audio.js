@@ -62,10 +62,10 @@ export async function testAudio(source) {
     assert(power / slice.length > 3800, 'quiet effect ' + id)
   }
   const tracks = {}
-  for (const id of ['title', 'orbit', 'rush']) {
+  for (const id of ['title', 'orbit', 'rush', 'dragonclock']) {
     const song = songs[id]
     assert(song && song.numberOfChannels === 2 && song.sampleRate === RATE, id)
-    assert(Math.abs(song.duration - (id === 'title' ? 48 : 80)) <= .01, 'duration ' + id)
+    assert(Math.abs(song.duration - (id === 'title' ? 48 : id === 'dragonclock' ? 90 : 80)) <= .01, 'duration ' + id)
     tracks[id] = {duration: song.duration, ...levels(song)}
     assert(tracks[id].rms.every(db => db > -40), 'silent music ' + id)
   }
@@ -105,6 +105,10 @@ export async function testAudio(source) {
   mx.cursor = 11.55
   mx.still()
   mx.one('exit', .75)
+  mx.cursor = 11.9
+  s.rush = false
+  s.scene('play', true, 'time')
+  assert(mx.stems.dragonclock.volume > 0 && !mx.stems.orbit.volume && !mx.stems.rush.volume, 'time attack music')
   mx.cursor = 12.7
   Object.assign(s.settings, {master: 100, music: 100, effects: 100})
   s.apply()
@@ -123,7 +127,7 @@ export async function testAudio(source) {
   const mix = {}
   for (const [id, a, b] of [
     ['left', 0, .48], ['right', .64, 1.14], ['menu', 1.25, 3.6],
-    ['normal', 3.65, 7.1], ['rush', 7.2, 12.65], ['loud', 13, 15.2],
+    ['normal', 3.65, 7.1], ['rush', 7.2, 11.89], ['time', 12.22, 12.68], ['loud', 13, 15.2],
     ['mute', 15.42, 16.1], ['background', 16.2, 17.4]
   ]) mix[id] = levels(result, a, b)
   for (const [id, part] of Object.entries(mix)) {

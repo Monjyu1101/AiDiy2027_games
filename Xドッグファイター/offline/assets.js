@@ -6,5 +6,5 @@
       : Uint8Array.from(atob(data), ch => ch.charCodeAt(0))
     files[name] = URL.createObjectURL(new Blob([bytes], {type}))
   }
-  globalThis.XAssetList = ["amber.png","blue.png","crag.png","cumulus.png","dawn.png","elevation.png","foley.bin","grain.png","grove.png","normal.png","skyline.ogg","squall.png","terrain.png","wave.png"]
+  globalThis.XAssetList = ["amber.png","blue.png","breaklight.ogg","crag.png","cumulus.png","dawn.png","elevation.png","foley.bin","grain.png","grove.png","normal.png","skyline.ogg","squall.png","terrain.png","wave.png"]
 })()

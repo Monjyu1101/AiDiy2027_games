@@ -4,6 +4,8 @@
 
 エンジン、走行音、効果音はゲーム内で合成します。メニュー曲（`assets/audio/asahi.ogg`）は本作の制作スクリプト `tools/assets/music.mjs` で作成しました。
 
+「Gravel Comet」（`assets/audio/gravel.ogg`）は本作用に OpenAI の Sound で生成し、ループ位置と音量を調整したオリジナル曲です。
+
 ## 開発用スクリプト
 
 `_setup.py`、`_start.py`、`_cleanup.py` は、各ファイル冒頭に著作権表示と AiDiy 公開利用ライセンス v1.1 の記載があります。全文はソースの作品フォルダーにある `LICENSE` を参照してください。この3本は配布用のゲームには含まれません。

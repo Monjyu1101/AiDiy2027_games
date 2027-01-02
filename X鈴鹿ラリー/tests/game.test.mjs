@@ -115,16 +115,16 @@ test('finishers retain their place and leave the sound field without starting a 
   assert.deepEqual(r.all.slice(1).map(car=>car.finished),times)
 })
 
-test('the standalone page embeds the artwork, unmodified theme and a single game bundle',async()=>{
+test('the standalone page embeds the artwork, both unmodified themes and a single game bundle',async()=>{
   const read=path=>readFile(new URL('../'+path,import.meta.url))
-  const [index,ogg,license]=await Promise.all(['index.html','assets/asahi.ogg','vendor/THREE-LICENSE.txt'].map(read))
+  const [index,ogg,race,license]=await Promise.all(['index.html','assets/asahi.ogg','assets/gravel.ogg','vendor/THREE-LICENSE.txt'].map(read))
   const html=index.toString()
   assert.ok(html.includes('X鈴鹿ラリー')&&html.includes('XSuzukaRally'))
   assert.ok(!html.includes('鈴鹿ライダー'))
   assert.equal(html.match(/<script\b/gi)?.length,1)
   assert.ok(!/<script\b[^>]*\bsrc\s*=|<link\b[^>]*href="(?!data:)|<(img|audio|video|iframe)\b[^>]*\bsrc="(?!data:)/i.test(html))
   assert.equal(html.match(/data:image\/webp;base64/g)?.length,2)
-  assert.ok(html.includes(ogg.toString('base64')))
+  for(const track of [ogg,race])assert.ok(html.includes(track.toString('base64')))
   assert.ok(html.includes(license.toString().trim()))
   assert.ok(/id="speaker"[^>]*aria-pressed="false"/.test(html))
   assert.ok(!/id="(setup|garage|settings|replay|shop)"/.test(html))

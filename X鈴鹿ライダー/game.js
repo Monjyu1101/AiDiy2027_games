@@ -17,6 +17,7 @@ let elapsed=0,menuAge=0,previousTime=0,bank=0,countdown=0,previousCount=0
 let noticeTime=0,autoView=true,failed=false,back=false,lastRank=8
 let frameId=0
 const driving=()=>state==='playing'||state==='demo'
+const foreground=()=>test||!document.hidden&&document.hasFocus()
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const touch=()=>document.body.classList.add('touch')
 if(matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0)touch()
@@ -24,8 +25,12 @@ if(matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0)touch
 function speakerState(enabled){
   muted=!enabled
   speaker.setAttribute('aria-pressed',String(enabled))
-  speaker.title=enabled?'音をオフにする (M)':'音をオンにする (M)'
+  speaker.title=enabled?'BGM・効果音をオフにする (M)':'BGM・効果音をオンにする (M)'
   $('audioLabel').textContent=enabled?'ON':'OFF'
+}
+function soundtrack(){
+  const active=foreground()
+  audio?.score(active&&state==='title',active&&driving()&&countdown<=0)
 }
 function silence(){
   const old=audio
@@ -45,7 +50,7 @@ async function toggleSound(){
   speakerState(true)
   try{
     await channel.init()
-    if(audio===channel)channel.click()
+    if(audio===channel){channel.click();soundtrack()}
   }catch{
     if(audio===channel){silence();notify('この環境ではサウンドを再生できません',3)}
   }
@@ -71,6 +76,7 @@ function screen(value){
   $('recover').hidden=true
   noticeTime=0
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur()
+  soundtrack()
 }
 function notify(label,duration=1.2){
   $('message').textContent=label
@@ -93,6 +99,7 @@ function start(demo=false){
   hud=true
   view=0;world.setView(view)
   countdown=demo?1:3
+  audio?.prepareRace()
   bank=0;autoView=true;previousCount=4;lastRank=race.rank
   screen(demo?'demo':'playing')
   render(0)
@@ -208,7 +215,9 @@ function bindControls(){
     for(const event of ['pointerup','lostpointercapture','pointercancel'])button.addEventListener(event,release)
     button.addEventListener('contextmenu',e=>e.preventDefault())
   }
+  addEventListener('focus',soundtrack)
   addEventListener('blur',()=>{
+    audio?.score()
     clearInput()
     if(state==='playing')pause()
   })
@@ -217,9 +226,10 @@ function bindControls(){
     if(document.hidden){
       clearInput()
       if(state==='playing')pause()
+      audio?.score()
       audio?.mute(true)
       audio?.ctx?.suspend().catch(()=>{})
-    }else if(audio?.ctx)audio.ctx.resume().catch(()=>{})
+    }else if(audio?.ctx){audio.ctx.resume().catch(()=>{});soundtrack()}
   })
   addEventListener('pagehide',()=>{silence();clearInput();if(state==='playing')pause()})
   addEventListener('resize',()=>{if(state==='pause')world.draw(race,elapsed,0,false,false,hud)})
@@ -240,7 +250,7 @@ function update(dt){
   const before=countdown
   countdown-=dt
   const n=Math.max(0,Math.ceil(countdown))
-  if(n<previousCount){previousCount=n;audio?.start(n)}
+  if(n<previousCount){previousCount=n;audio?.start(n);if(!n)soundtrack()}
   back=!demo&&(activeKeys.has('ShiftLeft')||activeKeys.has('ShiftRight'))
   bank+=Math.max(0,dt-Math.max(0,before))
   while(bank+1e-10>=STEP&&!race.done){
@@ -293,6 +303,7 @@ function getState(){
   return {state,view,hud,muted,rank:race.rank,elapsed:race.displayTime,countdown,ready:!failed&&!!world,
     lean:b.lean,roll:world?.roll??0,kmh:b.v*3.6,distance:b.s,offset:b.d,total:LENGTH,gear:b.gear,
     riders:race.all.map(o=>({id:o.id,s:o.s,offset:o.d,finish:o.finished})),
+    music:!!audio?.music?.track?.source,roadMusic:!!audio?.roadMusic?.track?.source,
     voice:muted?'off':audio?.motor?.node?'worklet':audio?.motor?.loops?'samples':'loading'}
 }
 async function init(){

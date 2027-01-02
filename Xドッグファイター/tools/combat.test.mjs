@@ -28,6 +28,25 @@ test('the stereo bank and double-click launch contain every combat sample',()=>{
   assert.throws(()=>decode(context,bank.slice(0,-4)),/Invalid sample range/)
 })
 
+test('最終編隊だけ決戦曲に切り替わり、消音中は曲を読み込まない',()=>{
+  const audio=new Sound(),changes=[]
+  audio.playMusic=()=>changes.push(audio.theme)
+  audio.setStage(3)
+  assert.equal(audio.theme,'breaklight')
+  assert.deepEqual(changes,[])
+  audio.enabled=true
+  for(const stage of [0,1,2,3,3,0])audio.setStage(stage)
+  assert.deepEqual(changes,['skyline','breaklight','skyline'])
+})
+
+test('直接起動用の戦闘曲と決戦曲は元の Ogg と一致する',()=>{
+  for(const name of ['skyline.ogg','breaklight.ogg']){
+    const bytes=readFileSync(new URL('../assets/'+name,import.meta.url))
+    const script=readFileSync(new URL('../offline/assets/'+name+'.js',import.meta.url),'utf8')
+    assert.ok(script.trim()==='XAsset("'+name+'","'+bytes.toString('base64')+'")')
+  }
+})
+
 // Observe what the real simulation asks the mixer to play.
 function scene(height=0) {
   const sounds=[],tones=[],audio=new Sound()

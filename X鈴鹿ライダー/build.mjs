@@ -19,13 +19,15 @@ const image=async (name,quality)=>{
   const data=await sharp(join(here,'assets',name+'.png')).webp({quality,alphaQuality:100,effort:4}).toBuffer()
   return 'data:image/webp;base64,'+data.toString('base64')
 }
-const [day,trees,engine,icon,css,template,license]=await Promise.all([
+const [day,trees,engine,raceTheme,icon,css,template,license]=await Promise.all([
   image('day',91),image('canopy',92),js('src/engine-processor.js'),
+  readFile(join(here,'assets','redline.ogg')),
   sharp(join(here,'assets','rider.png')).resize(64).png().toBuffer(),
   read('style.css'),read('page.template'),read('vendor/THREE-LICENSE.txt')
 ])
 const bundle=await js('game.js',{
-  DAY_IMAGE:JSON.stringify(day),TREE_IMAGE:JSON.stringify(trees),ENGINE_SOURCE:JSON.stringify(engine)
+  DAY_IMAGE:JSON.stringify(day),TREE_IMAGE:JSON.stringify(trees),ENGINE_SOURCE:JSON.stringify(engine),
+  RACE_THEME:JSON.stringify(raceTheme.toString('base64'))
 })
 const items={FAVICON:'data:image/png;base64,'+icon.toString('base64'),CSS:css,CODE:bundle,LICENSE:license}
 const html=template.replace(/\{\{(FAVICON|CSS|CODE|LICENSE)\}\}/g,(_,key)=>items[key])

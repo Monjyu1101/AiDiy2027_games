@@ -102,6 +102,7 @@ export function play(world,demoStart,testing=false,restore=!testing){
     bank=0;count=demo?1.9:3.25;lastBeep=4
     sound.init().catch(()=>{})
     configure()
+    sound.prepareRace()
     ui.driving(race,o,sessionBest())
     document.body.classList.add('play')
     if(demo){
@@ -265,6 +266,7 @@ export function play(world,demoStart,testing=false,restore=!testing){
   addEventListener('keyup',e=>held.delete(e.code))
   addEventListener('blur',()=>{
     held.clear()
+    sound.score()
     if(status==='mix')stopPreview()
     if(!demo&&!testing&&status==='driving')pause()
     if(!testing&&status==='replay'){frozen=true;sound.mute()}
@@ -274,7 +276,12 @@ export function play(world,demoStart,testing=false,restore=!testing){
     return {gas:down('ArrowUp','KeyW')||pad.gas||0,brake:down('ArrowDown','KeyS','Space')||pad.brake||0,steer:(down('ArrowRight','KeyD')-down('ArrowLeft','KeyA'))||pad.steer||0}
   }
   function frame(dt,testInput,realTime=dt){
-    gamepad()
+    const audible=testing||document.hasFocus()
+    if(audible)gamepad()
+    const menu=status==='title'||status==='garage'||status==='config'||
+      (origin!=='pause'||status==='mix')&&(status==='how'||status==='options'||status==='mix')
+    const running=status==='driving'&&count<=0||status==='replay'&&!frozen
+    sound.score(audible&&menu&&preview===null,audible&&running)
     elapsed+=dt
     frames++;span+=realTime
     if(status==='mix'&&preview!==null){
@@ -393,7 +400,11 @@ export function play(world,demoStart,testing=false,restore=!testing){
     last=now;frame(clamp(dt,.001,.12),null,dt)
     requestAnimationFrame(tick)
   }
-  if(demoStart)start(true);else title()
+  if(demoStart)start(true)
+  else{
+    title()
+    if(o.musicVolume&&o.volume)sound.init().catch(()=>{})
+  }
   if(!testing)requestAnimationFrame(tick)
   return {frame,key,action,get race(){return race},sound:testing?sound:undefined,
     setTestSeed(value){if(testing)testSeed=value},

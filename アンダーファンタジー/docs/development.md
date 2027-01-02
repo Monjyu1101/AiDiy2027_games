@@ -97,7 +97,9 @@ npm.cmd run guide-test
 | 確認用の短い動画を作成 | `.\node_modules\.bin\electron.cmd . --verify --film --quick` |
 | プレイ映像を書き出す | `npm.cmd run preview` |
 
-曲を個別に生成する場合は `node tools/assets/music.mjs shop` のように曲 ID を指定します。楽譜の数字は1〜7度、英大文字は上のオクターブ、英小文字は下のオクターブです。各文字が8分音符1個分で、ハイフンは音を伸ばし、ピリオドは休符を置きます。
+`npm.cmd run music` は `tools/assets/scores.mjs` に楽譜のある8曲を生成します。星竜戦の「Starweave」は完成音源 `assets/audio/starweave.ogg` を使います。`src/audio/sound.js` の `sceneOf()` が場所、戦闘、ショップ、エンディングに合わせて全9曲から選びます。
+
+楽譜のある曲を個別に生成する場合は `node tools/assets/music.mjs shop` のように曲 ID を指定します。楽譜の数字は1〜7度、英大文字は上のオクターブ、英小文字は下のオクターブです。各文字が8分音符1個分で、ハイフンは音を伸ばし、ピリオドは休符を置きます。
 
 単体版は `bin/アンダーファンタジー.exe`、フォルダー版と ZIP、照合用の SHA-256 は `dist/` に出力します。フォルダー版と ZIP 版のビルドはいずれも `dist/アンダーファンタジー/` を置き換えます。単体版は起動時に一時フォルダーに展開し、終了後に片付けます。ZIP 版は最初に一度、すべてのファイルを展開してください。セーブは配布フォルダーの外に保存します。
 

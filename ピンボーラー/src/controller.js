@@ -123,7 +123,7 @@ export class Game {
     document.body.classList.remove('playing')
     this.ui.show(page, index, tab)
     this.hud?.controls()
-    this.sound.scene(page, this.inSession)
+    this.sound.scene(page, this.inSession, this.match?.mode)
     this.needsPaint = true
   }
 
@@ -245,7 +245,7 @@ export class Game {
     this.quality.restart()
     document.body.classList.add('playing')
     this.hud?.controls()
-    this.sound.scene(page, this.inSession)
+    this.sound.scene(page, this.inSession, this.match?.mode)
     if (page === 'play' && this.practice?.waiting) this.sound.hold(true)
     this.needsPaint = true
   }

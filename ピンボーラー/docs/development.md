@@ -102,7 +102,7 @@ ffmpeg.exe -nostdin -v error -y -threads 2 -t 10 -i .check/preview.mp4 `
 | src/render/flipper.js、wake.js | 当たり判定と同じ断面で造形したフリッパー、発射・ブーストの速度に合わせた光の輪 |
 | src/render/photo.js、sight.js、balls.js | 撮影専用の視点、銀球への視線を遮る三角形の検査、撮影中だけ作る局所反射マップ |
 | src/ui/、src/styles/ | メニュー、SVG タイトル、Canvas HUD、ミニマップ |
-| src/audio/ | Web Audio のミックス、ループ、定位、リミッター。各曲は同じ時刻に再生を開始 |
+| src/audio/ | Web Audio のミックス、ループ、定位、リミッター。全4曲が同時に再生を開始。タイムアタックでも龍星ラッシュ中は拍の合う通常曲とラッシュ曲を重ねる |
 | assets/ | 画像・音源・アプリアイコン。実行時に読み込む完成品 |
 | tools/ | アセット生成、配布物作成、実行検査、物理テスト |
 | test/ | Node 標準のテストランナー用ファイル |
@@ -133,4 +133,4 @@ v3 ではレール上の球同士と、立体コースから盤面への合流�
 
 ## 素材を再生成する場合
 
-実行用の素材は同梱済みです。アイコンは `npm.cmd run icon`、効果音は `npm.cmd run foley`、曲は `npm.cmd run music` で作り直せます。曲の Ogg Vorbis 書き出しには FFmpeg を使います。画像の来歴は [画像素材と生成時の指定](./images.md) にあります。
+実行用の素材は同梱済みです。アイコンは `npm.cmd run icon`、効果音は `npm.cmd run foley`、タイトル・通常・ラッシュの3曲は `npm.cmd run music` で作り直せます。タイムアタック曲「Dragon Clock」は完成音源 `assets/audio/dragonclock.ogg` を使います。曲の Ogg Vorbis 書き出しには FFmpeg を使います。画像の来歴は [画像素材と生成時の指定](./images.md) にあります。

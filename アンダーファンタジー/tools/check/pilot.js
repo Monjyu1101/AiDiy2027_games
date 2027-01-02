@@ -57,7 +57,7 @@ export async function checkAudio(app) {
     [1.75,'hit'],[1.95,'back'],[2.01,'hit'],[2.02,'scatter'],[2.06,'vanish'],[2.37,'coin'],
     [2.46,'coin'],[2.54,'coin'],[2.685,'coin'],[2.79,'coin'],[3.36,'open'],[3.36,'shop'],
     [4.65,'buy'],[5.86,'cancel'],[5.86,'dew'],[6.41,'jump'],[6.95,'wing'],
-    [7.41,'magic'],[7.59,'hit'],[8.26,'land'],[8.76,'star']]
+    [7.41,'magic'],[7.59,'hit'],[8.26,'land'],[8.76,'star'],[8.9,'starweave']]
   const events=timeline.map(([t,name])=>TRACKS.includes(name)?{t,track:name}:{t,cue:name})
   events.push({t:10.1,volume:0})
   const result=await mix(a,events,10.7)

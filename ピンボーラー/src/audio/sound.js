@@ -42,7 +42,7 @@ export class Sound {
   async prepare() {
     // Decode before play so a first bumper hit never waits for disk I/O.
     const reader = new OfflineAudioContext(2, 1, RATE)
-    const songs = ['title', 'orbit', 'rush'].map(async name => {
+    const songs = ['title', 'orbit', 'rush', 'dragonclock'].map(async name => {
       const buffer = await window.desktop.music(name)
       this.songs[name] = await reader.decodeAudioData(buffer)
     })
@@ -73,12 +73,17 @@ export class Sound {
     const title = !this.inSession
     const live = active.includes(this.page) && !this.frozen
     const dim = this.page === 'options' ? .26 : .183
+    // 龍星ラッシュでは同じ拍で進む orbit と rush に切り替え、別テンポの曲を重ねない。
+    const clock = !title && this.timed && !this.rush
     this.mixer.music(title ? this.page === 'options' ? .36 : .68 : 0,
-      title ? 0 : !live ? dim : this.rush ? .519 : .59,
-      this.rush && live ? .52 : 0)
+      title || clock ? 0 : !live ? dim : this.rush ? .519 : .59,
+      this.rush && live ? .52 : 0,
+      clock ? live ? .81 : dim * 1.35 : 0)
   }
 
-  scene(page, inSession) {
+  scene(page, inSession, mode) {
+    // 中断再開・リプレイでは現在の設定よりもその試合のモードを優先する。
+    this.timed = mode === 'time'
     this.page = page
     this.inSession = inSession
     this.frozen = false

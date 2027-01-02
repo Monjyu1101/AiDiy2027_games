@@ -3,7 +3,7 @@ const {app,BrowserWindow,Menu,ipcMain,powerSaveBlocker,screen}=require('electron
 const fs=require('node:fs')
 const path=require('node:path')
 const root=path.resolve(__dirname,'../..')
-require('../../electron/menu-track.cjs')(root)
+require('../../electron/music.cjs')(root)
 const identity=require('../../electron/identity.cjs')
 identity.register()
 const arg=k=>process.argv.find(a=>a.startsWith('--'+k+'='))?.split('=')[1]

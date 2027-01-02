@@ -1,7 +1,14 @@
 import {fadeTo,gain} from './mixer.js'
 
-const files={menu:'hangar',battle:'skyline'}
-export const musicLevel=(mode,volume)=>(mode==='menu'?.85:.59)*Math.pow(volume/10,1.1)
+const files={menu:'hangar',battle:'skyline',ace:'breaklight'}
+const levels={menu:.85,battle:.59,ace:.71}
+export const musicLevel=(mode,volume)=>levels[mode]*Math.pow(volume/10,1.1)
+
+// 連続迎撃では、最初の隊長機が来てから出撃が終わるまで決戦曲を保つ。
+export function sortieMusic(sim) {
+  const finale=sim.mode==='campaign'&&sim.mission.id==='04'
+  return finale||sim.mode==='ace'||(sim.mode==='rush'&&sim.wave>=3)?'ace':'battle'
+}
 
 // Keep at most one media element per song. Changing the src on an audible
 // element would cut the waveform mid-sample on every sortie and return.

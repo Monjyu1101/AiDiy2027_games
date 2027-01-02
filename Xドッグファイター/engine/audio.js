@@ -11,6 +11,7 @@ const floor=.00001
 export class Sound {
   constructor() {
     this.enabled=false
+    this.theme='skyline'
     this.ctx=null
     this.suspended=false
     this.cool=new Map()
@@ -22,14 +23,8 @@ export class Sound {
     const c=this.ctx=new AudioContext({latencyHint:'interactive'})
     this.mix=new Mixer(c,bank)
     this.master=this.mix.master
-    const song=this.music=new Audio(asset('skyline.ogg'))
-    song.loop=true
-    this.track=c.createMediaElementSource(song)
-    // Web Audio controls music level even on mobile browsers where the
-    // volume of a media element can only be changed by the user.
-    this.fader=gain(c,this.mix.music,0)
-    this.track.connect(this.fader)
     this.enabled=true
+    this.playMusic()
     this.pause(this.suspended)
     if(!this.suspended)this.ui('confirm')
   }
@@ -38,27 +33,52 @@ export class Sound {
     if(!this.ctx)return
     this.resetFlight(true)
     this.mix?.output.disconnect()
-    this.music?.pause()
-    this.track?.disconnect()
     this.ctx.close().catch(()=>{})
-    this.ctx=this.mix=this.track=this.music=this.fader=this.master=null
+    this.ctx=this.mix=this.music=this.master=null
+  }
+  setStage(stage) {
+    const theme=stage===3?'breaklight':'skyline'
+    if(theme===this.theme)return
+    this.theme=theme
+    if(this.enabled)this.playMusic()
+  }
+  async playMusic() {
+    // 読み込み中に消音、再出撃、タイトル帰還があっても前の曲を鳴らさない。
+    const c=this.ctx,name=this.theme,request=this.request={}
+    if(this.music?.name===name)return
+    try {
+      const response=await fetch(asset(name+'.ogg'))
+      if(!response.ok)throw Error('音楽を読み込めません')
+      const bytes=await response.arrayBuffer()
+      if(this.ctx!==c||request!==this.request)return
+      const clip=await c.decodeAudioData(bytes)
+      if(this.ctx!==c||request!==this.request)return
+      const source=c.createBufferSource(),fader=gain(c,this.mix.music,0)
+      source.buffer=clip
+      source.loop=true
+      source.connect(fader)
+      const t=c.currentTime
+      if(this.music) {
+        const last=this.music
+        fadeTo(last.fader.gain,0,t,.31)
+        last.source.stop(t+.32)
+      }
+      source.onended=()=>{source.disconnect();fader.disconnect()}
+      source.start(t)
+      fadeTo(fader.gain,name==='breaklight'?.19:.16,t,.32)
+      this.music={source,fader,name}
+    } catch(error) {
+      if(this.ctx===c&&request===this.request)console.warn('BGM を再生できません',name,error.message)
+    }
   }
   pause(value) {
     this.suspended=value
     if(!this.enabled)return
+    // BGM も音声クロックで停止し、元の小節から再開する。
     if(value) {
       this.resetFlight(true)
-      this.music.pause()
-      fadeTo(this.fader.gain,0,this.ctx.currentTime,0)
       this.ctx.suspend().catch(()=>{})
-    } else {
-      this.ctx.resume().catch(()=>{})
-      if(this.music.paused) {
-        this.music.play().then(()=>{
-          if(this.enabled&&!this.suspended)fadeTo(this.fader.gain,.16,this.ctx.currentTime,.15)
-        }).catch(()=>{})
-      }
-    }
+    } else this.ctx.resume().catch(()=>{})
   }
   resetFlight(immediate=false) {
     this.shots=this.blasts=0
